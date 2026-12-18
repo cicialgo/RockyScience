@@ -86,6 +86,19 @@ class TestVerification(unittest.TestCase):
                 load_object(val)
         obj = {"data": "x" * 1024}
         self.assertEqual(_argument(json.dumps(obj)), obj)
+        # Deeply nested and oversized inputs fail cleanly instead of crashing.
+        with self.assertRaises(ValueError):
+            _argument("[" * 100000)
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            big = Path(tmp) / "big.json"
+            big.write_text("{}" * 600000)
+            with self.assertRaises(ValueError):
+                _argument(str(big))
+            deep = Path(tmp) / "deep.json"
+            deep.write_text('{"a":' * 50000 + "1" + "}" * 50000)
+            with self.assertRaises(ValueError):
+                _argument(str(deep))
 
     def test_demo_specs_match_public_inputs(self):
         demos = load_object((ROOT / "rockyscience/demos.json").read_text())
