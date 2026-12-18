@@ -39,6 +39,26 @@ def vector(values, size, **bounds) -> list[float]:
 _LOCK = threading.Lock()
 _FLAGS = ("-std=c99", "-O2", "-fno-fast-math", "-ffp-contract=off")
 _BUILDS = {}
+_CC_FINGERPRINTS: dict[str, tuple[int, int, str]] = {}
+
+
+def _cc_fingerprint(cc: str) -> str:
+    """Fingerprint the compiler once per observed (path, size, mtime).
+
+    Hashing the full binary on every kernel request can read 100 MB+ per
+    probe. Re-hash only when the path, size or nanosecond mtime changes.
+    The compiled output itself is still hashed and re-verified on reuse.
+    """
+    try:
+        st = Path(cc).stat()
+    except OSError:
+        raise RuntimeError("The C99 compiler is unavailable.") from None
+    cached = _CC_FINGERPRINTS.get(cc)
+    if cached is not None and cached[0] == st.st_size and cached[1] == st.st_mtime_ns:
+        return cached[2]
+    digest = hashlib.sha256(Path(cc).read_bytes()).hexdigest()
+    _CC_FINGERPRINTS[cc] = (st.st_size, st.st_mtime_ns, digest)
+    return digest
 
 
 def compile_kernel(source: Path) -> Path:
@@ -50,7 +70,7 @@ def compile_kernel(source: Path) -> Path:
     if source.is_symlink() or not source.is_file():
         raise RuntimeError("Missing local kernel source.")
     code = source.read_bytes()
-    key = (source, hashlib.sha256(code).digest(), cc, hashlib.sha256(Path(cc).read_bytes()).digest(), _FLAGS)
+    key = (source, hashlib.sha256(code).digest(), cc, _cc_fingerprint(cc), _FLAGS)
     with _LOCK:
         if key in _BUILDS:
             directory, path, expected = _BUILDS[key]

@@ -87,6 +87,7 @@ def best(ids, actions, width=WIDTH):
     return action, -score, cost
 
 
+@lru_cache(maxsize=1)
 def two_step(width=WIDTH):
     """Best first action after accounting for the best second at each bin."""
     menu = range(len(ACTIONS))
