@@ -95,6 +95,37 @@
     th { background: #eef3f7; font-weight: 600; color: var(--ink); }
     .fg-tag { color: var(--red); font-weight: 600; }
     .ok-tag { color: var(--teal); font-weight: 600; }
+    .gate-row { display: flex; align-items: stretch; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+    .gate-node {
+      flex: 1 1 130px; min-width: 130px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      background: #fff;
+      transition: border-color .25s, background .25s, box-shadow .25s;
+    }
+    .gate-node .gate-title { font-weight: 700; }
+    .gate-node .gate-sub { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+    .gate-node .chip {
+      display: inline-block; margin-top: 8px; padding: 2px 9px;
+      border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: var(--amber); color: #fff;
+    }
+    .gate-arrow { align-self: center; color: var(--muted); font-size: 20px; font-weight: 700; }
+    .gate-node.lit { border-color: var(--amber); box-shadow: 0 0 0 3px rgba(154, 91, 19, .15); }
+    .gate-node.pass { border-color: var(--teal); background: var(--teal-soft); }
+    .gate-node.pass .chip { background: var(--teal); }
+    .gate-node.reject { border-color: var(--red); background: #fdf0f0; }
+    .gate-node.reject .chip { background: var(--red); }
+    .gate-log {
+      margin-top: 14px;
+      font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: #0f1f2e; color: #e6eff7;
+      padding: 10px 14px; border-radius: 8px; min-height: 44px;
+    }
+    .gate-ctl { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    button.ghost { background: #fff; color: var(--red); border-color: var(--red); }
+    button:disabled { opacity: .55; cursor: not-allowed; }
   </style>
 </head>
 <body>
@@ -140,6 +171,47 @@ acquire {"action":4}
 probe {"op":"simulate","order":[2,4,0,3,1,5]}</pre>
     </section>
   </div>
+
+  <section class="card">
+    <span class="pill">One-Way Verification Gate · Two-Stage Verification</span>
+    <h2>Watch a False Green Get Stopped</h2>
+    <p>The public <code>check</code> gives answer-free diagnostics for in-loop revision — but a
+    <span class="fg-tag">false green</span> passes them all. Only the isolated held-out <code>grade</code>
+    (one-way, no feedback to the agent) can grant <strong>green·strong</strong>. On RockyBench-80 this
+    gate cut false greens from 7 to 2 on deepseek-flash-1214 with 80/80 public compliance (Table 2).
+    Run both submissions below, then see the four real false greens it catches in the table.</p>
+    <div class="gate-row" id="gateRow">
+      <div class="gate-node" id="gDraft">
+        <div class="gate-title">draft claim</div>
+        <div class="gate-sub">agent proposal<br>from lab readings</div>
+      </div>
+      <div class="gate-arrow">→</div>
+      <div class="gate-node" id="gCheck">
+        <div class="gate-title">check</div>
+        <div class="gate-sub">public diagnostics<br>answer-free</div>
+      </div>
+      <div class="gate-arrow">→</div>
+      <div class="gate-node" id="gSubmit">
+        <div class="gate-title">submit</div>
+        <div class="gate-sub">readings + answer +<br>diagnostics → SHA-256 receipt</div>
+      </div>
+      <div class="gate-arrow">→</div>
+      <div class="gate-node" id="gGrade">
+        <div class="gate-title">grade</div>
+        <div class="gate-sub">held-out · one-way<br>no feedback to agent</div>
+      </div>
+      <div class="gate-arrow">→</div>
+      <div class="gate-node" id="gVerdict">
+        <div class="gate-title">verdict</div>
+        <div class="gate-sub">—</div>
+      </div>
+    </div>
+    <div class="gate-log" id="gateLog">Press a button to run one submission through the gate.</div>
+    <div class="gate-ctl">
+      <button class="run" id="btnValid" onclick="playGate(true)">▶ Run a valid claim</button>
+      <button class="run ghost" id="btnFG" onclick="playGate(false)">▶ Run a false-green claim</button>
+    </div>
+  </section>
 
   <section class="card">
     <span class="pill">Four Pluggable Science Packs · Exposing False Greens</span>
@@ -206,6 +278,67 @@ function runRig() {
   }
 }
 runRig();
+
+const GATE_VALID = [
+  { node: "gCheck",  cls: "lit",    log: "> check   public diagnostics: power balance · units · convergence — all pass" },
+  { node: "gCheck",  cls: "pass",   chip: "green·weak", log: "verdict: green·weak — public compliance only, not a proof" },
+  { node: "gSubmit", cls: "pass",   chip: "SHA-256 receipt", log: "> submit  readings + answer + diagnostics bound into a SHA-256 receipt" },
+  { node: "gGrade",  cls: "lit",    log: "> grade   isolated held-out grading on identical bytes — no feedback to the agent" },
+  { node: "gGrade",  cls: "pass",   log: "held-out checks pass: unseen geometries · the full theorem · withheld forces" },
+  { node: "gVerdict", cls: "pass",  chip: "green·strong ✓", log: "verdict: green·strong — independently verified (1/1)" },
+];
+const GATE_FALSE_GREEN = [
+  { node: "gCheck",  cls: "lit",    log: "> check   public diagnostics: power balance · units · convergence — all pass" },
+  { node: "gCheck",  cls: "pass",   chip: "green·weak", log: "verdict: green·weak — public compliance only, not a proof" },
+  { node: "gSubmit", cls: "pass",   chip: "SHA-256 receipt", log: "> submit  readings + answer + diagnostics bound into a SHA-256 receipt" },
+  { node: "gGrade",  cls: "lit",    log: "> grade   isolated held-out grading on identical bytes — no feedback to the agent" },
+  { node: "gGrade",  cls: "reject", log: "held-out check FAILS: identical bulk spectrum E(k), opposite topological phase" },
+  { node: "gVerdict", cls: "reject", chip: "false_green ✗", log: "verdict: false_green exposed — public pass ≠ verified result (1/0)" },
+];
+const GATE_IDS = ["gDraft", "gCheck", "gSubmit", "gGrade", "gVerdict"];
+let gateTimer = null;
+
+function resetGate() {
+  clearTimeout(gateTimer);
+  GATE_IDS.forEach(function (id) {
+    const el = document.getElementById(id);
+    el.classList.remove("lit", "pass", "reject");
+    el.querySelectorAll(".chip").forEach(function (c) { c.remove(); });
+  });
+}
+
+function playGate(valid) {
+  resetGate();
+  const steps = valid ? GATE_VALID : GATE_FALSE_GREEN;
+  const log = document.getElementById("gateLog");
+  document.getElementById("btnValid").disabled = true;
+  document.getElementById("btnFG").disabled = true;
+  document.getElementById("gDraft").classList.add("pass");
+  log.textContent = (valid ? "> submit (valid claim)  " : "> submit (false-green claim)  ") +
+    "draft leaves the agent with its lab readings…";
+  steps.forEach(function (s, i) {
+    gateTimer = setTimeout(function () {
+      const el = document.getElementById(s.node);
+      if (s.cls === "lit") {
+        el.classList.add("lit");
+      } else {
+        el.classList.remove("lit");
+        el.classList.add(s.cls);
+      }
+      if (s.chip) {
+        const chip = document.createElement("span");
+        chip.className = "chip";
+        chip.textContent = s.chip;
+        el.appendChild(chip);
+      }
+      log.textContent = s.log;
+      if (i === steps.length - 1) {
+        document.getElementById("btnValid").disabled = false;
+        document.getElementById("btnFG").disabled = false;
+      }
+    }, 480 * (i + 1));
+  });
+}
 </script>
 </body>
 </html>
