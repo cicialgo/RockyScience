@@ -41,7 +41,13 @@ def _parse_simple_toml(text: str) -> dict:
         elif v in ("true", "false"):
             out[k] = (v == "true")
         else:
-            out[k] = v
+            # Reject arrays, inline tables, numbers, bare words and multiline
+            # strings instead of silently passing them through as strings.
+            raise ValueError(
+                f"Unsupported TOML value for {k or 'field'!r} in pack.toml. "
+                "The Python 3.10 fallback parser supports only quoted strings "
+                "and true/false; simplify the value or use Python 3.11+."
+            )
     return out
 
 
