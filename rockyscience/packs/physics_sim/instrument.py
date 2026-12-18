@@ -1,5 +1,6 @@
 """Computational Physics InstrumentPack (`phys`): C99 continuum optics, dynamics, and topological gates."""
 from __future__ import annotations
+from functools import lru_cache
 import math
 from pathlib import Path
 import subprocess
@@ -42,7 +43,9 @@ def kitaev_observables(mu: float, t_hop: float, delta: float, n_k: int = 512) ->
     return {"bulk_gap": gap, "winding_number": winding}
 
 
+@lru_cache(maxsize=1)
 def kitaev_isospectral_pairs() -> dict[str, Any]:
+    """Cached: the enumeration is deterministic; callers treat the result as read-only."""
     """Enumerate all 34 integer pairs in {1..8}^3 with identical bulk E^2(k) and reversed boundary tau_z sign."""
     py_pairs: list[list[int]] = []
     max_diff = 0.0

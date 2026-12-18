@@ -9,13 +9,24 @@ from typing import Sequence
 
 from .protocol import InstrumentRegistry
 from .boundary import load_object
+from .reader import read_file
+
+
+def _bounded_object(text: str) -> dict:
+    """Keep oversized or deeply nested JSON from crashing the CLI."""
+    try:
+        return load_object(text)
+    except (RecursionError, UnicodeError) as exc:
+        raise ValueError(f"Invalid JSON input: {exc}") from None
 
 
 def _argument(raw: str) -> dict:
     """Parse inline JSON before attempting a filesystem lookup on a long string."""
     if raw.lstrip().startswith(("{", "[")):
-        return load_object(raw)
-    return load_object(Path(raw).read_text(encoding="utf-8"))
+        return _bounded_object(raw)
+    # Regular file only, no symlinks, at most 1 MiB: the same policy as
+    # the interactive reader's passage and catalog inputs.
+    return _bounded_object(read_file(Path(raw), 1 << 20).decode("utf-8"))
 
 
 def build_demo_cases(registry: InstrumentRegistry | None = None) -> list[dict]:

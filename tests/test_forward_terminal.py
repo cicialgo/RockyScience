@@ -216,6 +216,13 @@ class Probes(unittest.TestCase):
             self.assertEqual(registry.adapter("forward").status(ROOT).capabilities,NAMES)
             self.assertTrue(registry.probe("forward",CHAIN)["consistent"])
             self.assertTrue(registry.probe("forward",STACK)["consistent"])
+            # Unsupported value shapes fail loudly instead of becoming strings.
+            with self.assertRaises(ValueError):
+                loader._parse_simple_toml('[pack]\nname = "x"\ndomain = "phys"\nmetadata = ["a", "b"]\n')
+            self.assertEqual(
+                loader._parse_simple_toml('[pack]\nname = "x"\ndomain = "phys"\nflag = true\n'),
+                {"name": "x", "domain": "phys", "flag": True},
+            )
 
 
     def test_tour_and_editable_input(self):
