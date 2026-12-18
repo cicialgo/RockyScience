@@ -1,0 +1,1490 @@
+[
+  {
+    "name": "And.casesOn",
+    "signature": "And.casesOn.{u} {a b : Prop} {motive : a ∧ b → Sort u} (t : a ∧ b) (intro : (left : a) → (right : b) → motive ⋯) :\n  motive t"
+  },
+  {
+    "name": "And.comm",
+    "signature": "And.comm {a b : Prop} : a ∧ b ↔ b ∧ a"
+  },
+  {
+    "name": "And.symm",
+    "signature": "And.symm {a b : Prop} : a ∧ b → b ∧ a"
+  },
+  {
+    "name": "Bool.and_assoc",
+    "signature": "Bool.and_assoc (a b c : Bool) : (a && b && c) = (a && (b && c))"
+  },
+  {
+    "name": "Bool.and_comm",
+    "signature": "Bool.and_comm (x y : Bool) : (x && y) = (y && x)"
+  },
+  {
+    "name": "Bool.and_left_comm",
+    "signature": "Bool.and_left_comm (x y z : Bool) : (x && (y && z)) = (y && (x && z))"
+  },
+  {
+    "name": "Bool.le_antisymm",
+    "signature": "Bool.le_antisymm {x y : Bool} : x ≤ y → y ≤ x → x = y"
+  },
+  {
+    "name": "Bool.le_of_lt",
+    "signature": "Bool.le_of_lt {x y : Bool} : x < y → x ≤ y"
+  },
+  {
+    "name": "Bool.le_refl",
+    "signature": "Bool.le_refl (x : Bool) : x ≤ x"
+  },
+  {
+    "name": "Bool.le_total",
+    "signature": "Bool.le_total (x y : Bool) : x ≤ y ∨ y ≤ x"
+  },
+  {
+    "name": "Bool.le_trans",
+    "signature": "Bool.le_trans {x y z : Bool} : x ≤ y → y ≤ z → x ≤ z"
+  },
+  {
+    "name": "Bool.lt_irrefl",
+    "signature": "Bool.lt_irrefl (x : Bool) : ¬x < x"
+  },
+  {
+    "name": "Bool.lt_of_le_of_lt",
+    "signature": "Bool.lt_of_le_of_lt {x y z : Bool} : x ≤ y → y < z → x < z"
+  },
+  {
+    "name": "Bool.lt_of_le_of_ne",
+    "signature": "Bool.lt_of_le_of_ne {x y : Bool} : x ≤ y → x ≠ y → x < y"
+  },
+  {
+    "name": "Bool.lt_of_lt_of_le",
+    "signature": "Bool.lt_of_lt_of_le {x y z : Bool} : x < y → y ≤ z → x < z"
+  },
+  {
+    "name": "Bool.lt_trans",
+    "signature": "Bool.lt_trans {x y z : Bool} : x < y → y < z → x < z"
+  },
+  {
+    "name": "Bool.rec",
+    "signature": "Bool.rec.{u} {motive : Bool → Sort u} (false : motive false) (true : motive true) (t : Bool) : motive t"
+  },
+  {
+    "name": "Bool.recOn",
+    "signature": "Bool.recOn.{u} {motive : Bool → Sort u} (t : Bool) (false : motive false) (true : motive true) : motive t"
+  },
+  {
+    "name": "Bool.toNat",
+    "signature": "Bool.toNat (b : Bool) : Nat"
+  },
+  {
+    "name": "Bool.true",
+    "signature": "Bool.true : Bool"
+  },
+  {
+    "name": "Bool.true_eq_false",
+    "signature": "Bool.true_eq_false : (true = false) = False"
+  },
+  {
+    "name": "Classical.em",
+    "signature": "Classical.em (p : Prop) : p ∨ ¬p"
+  },
+  {
+    "name": "Classical.not_forall",
+    "signature": "Classical.not_forall.{u_1} {α : Sort u_1} {p : α → Prop} : (¬∀ (x : α), p x) ↔ ∃ x, ¬p x"
+  },
+  {
+    "name": "Classical.not_not",
+    "signature": "Classical.not_not {a : Prop} : ¬¬a ↔ a"
+  },
+  {
+    "name": "Eq.casesOn",
+    "signature": "Eq.casesOn.{u, u_1} {α : Sort u_1} {a✝ : α} {motive : (a : α) → a✝ = a → Sort u} {a✝¹ : α} (t : a✝ = a✝¹)\n  (refl : motive a✝ ⋯) : motive a✝¹ t"
+  },
+  {
+    "name": "Eq.comm",
+    "signature": "Eq.comm.{u_1} {α : Sort u_1} {a b : α} : a = b ↔ b = a"
+  },
+  {
+    "name": "Eq.mp",
+    "signature": "Eq.mp.{u} {α β : Sort u} (h : α = β) (a : α) : β"
+  },
+  {
+    "name": "Eq.mpr",
+    "signature": "Eq.mpr.{u} {α β : Sort u} (h : α = β) (b : β) : α"
+  },
+  {
+    "name": "Eq.rec",
+    "signature": "Eq.rec.{u, u_1} {α : Sort u_1} {a✝ : α} {motive : (a : α) → a✝ = a → Sort u} (refl : motive a✝ ⋯) {a✝¹ : α}\n  (t : a✝ = a✝¹) : motive a✝¹ t"
+  },
+  {
+    "name": "Eq.recOn",
+    "signature": "Eq.recOn.{u, u_1} {α : Sort u_1} {a✝ : α} {motive : (a : α) → a✝ = a → Sort u} {a✝¹ : α} (t : a✝ = a✝¹)\n  (refl : motive a✝ ⋯) : motive a✝¹ t"
+  },
+  {
+    "name": "Eq.refl",
+    "signature": "Eq.refl.{u_1} {α : Sort u_1} (a : α) : a = a"
+  },
+  {
+    "name": "Iff.casesOn",
+    "signature": "Iff.casesOn.{u} {a b : Prop} {motive : (a ↔ b) → Sort u} (t : a ↔ b) (intro : (mp : a → b) → (mpr : b → a) → motive ⋯) :\n  motive t"
+  },
+  {
+    "name": "Iff.comm",
+    "signature": "Iff.comm {a b : Prop} : (a ↔ b) ↔ (b ↔ a)"
+  },
+  {
+    "name": "Iff.mp",
+    "signature": "Iff.mp {a b : Prop} (self : a ↔ b) : a → b"
+  },
+  {
+    "name": "Iff.mpr",
+    "signature": "Iff.mpr {a b : Prop} (self : a ↔ b) : b → a"
+  },
+  {
+    "name": "Iff.subst",
+    "signature": "Iff.subst {a b : Prop} {p : Prop → Prop} (h₁ : a ↔ b) (h₂ : p a) : p b"
+  },
+  {
+    "name": "Iff.symm",
+    "signature": "Iff.symm {a b : Prop} (h : a ↔ b) : b ↔ a"
+  },
+  {
+    "name": "Iff.trans",
+    "signature": "Iff.trans {a b c : Prop} (h₁ : a ↔ b) (h₂ : b ↔ c) : a ↔ c"
+  },
+  {
+    "name": "Int.add_assoc",
+    "signature": "Int.add_assoc (a b c : Int) : a + b + c = a + (b + c)"
+  },
+  {
+    "name": "Int.add_comm",
+    "signature": "Int.add_comm (a b : Int) : a + b = b + a"
+  },
+  {
+    "name": "Int.add_le_add",
+    "signature": "Int.add_le_add {a b c d : Int} (h₁ : a ≤ b) (h₂ : c ≤ d) : a + c ≤ b + d"
+  },
+  {
+    "name": "Int.add_le_add_iff_left",
+    "signature": "Int.add_le_add_iff_left {b c : Int} (a : Int) : a + b ≤ a + c ↔ b ≤ c"
+  },
+  {
+    "name": "Int.add_le_add_iff_right",
+    "signature": "Int.add_le_add_iff_right {a b : Int} (c : Int) : a + c ≤ b + c ↔ a ≤ b"
+  },
+  {
+    "name": "Int.add_le_add_left",
+    "signature": "Int.add_le_add_left {a b : Int} (h : a ≤ b) (c : Int) : c + a ≤ c + b"
+  },
+  {
+    "name": "Int.add_le_add_right",
+    "signature": "Int.add_le_add_right {a b : Int} (h : a ≤ b) (c : Int) : a + c ≤ b + c"
+  },
+  {
+    "name": "Int.add_left_cancel",
+    "signature": "Int.add_left_cancel {a b c : Int} (h : a + b = a + c) : b = c"
+  },
+  {
+    "name": "Int.add_left_comm",
+    "signature": "Int.add_left_comm (a b c : Int) : a + (b + c) = b + (a + c)"
+  },
+  {
+    "name": "Int.add_mul",
+    "signature": "Int.add_mul (a b c : Int) : (a + b) * c = a * c + b * c"
+  },
+  {
+    "name": "Int.add_nonneg",
+    "signature": "Int.add_nonneg {a b : Int} (ha : 0 ≤ a) (hb : 0 ≤ b) : 0 ≤ a + b"
+  },
+  {
+    "name": "Int.add_right_comm",
+    "signature": "Int.add_right_comm (a b c : Int) : a + b + c = a + c + b"
+  },
+  {
+    "name": "Int.add_sub_assoc",
+    "signature": "Int.add_sub_assoc (a b c : Int) : a + b - c = a + (b - c)"
+  },
+  {
+    "name": "Int.add_sub_cancel",
+    "signature": "Int.add_sub_cancel (a b : Int) : a + b - b = a"
+  },
+  {
+    "name": "Int.add_zero",
+    "signature": "Int.add_zero (a : Int) : a + 0 = a"
+  },
+  {
+    "name": "Int.gcd",
+    "signature": "Int.gcd (m n : Int) : Nat"
+  },
+  {
+    "name": "Int.gcd_dvd_left",
+    "signature": "Int.gcd_dvd_left (a b : Int) : ↑(a.gcd b) ∣ a"
+  },
+  {
+    "name": "Int.gcd_dvd_right",
+    "signature": "Int.gcd_dvd_right (a b : Int) : ↑(a.gcd b) ∣ b"
+  },
+  {
+    "name": "Int.le_antisymm",
+    "signature": "Int.le_antisymm {a b : Int} (h₁ : a ≤ b) (h₂ : b ≤ a) : a = b"
+  },
+  {
+    "name": "Int.le_max_left",
+    "signature": "Int.le_max_left (a b : Int) : a ≤ max a b"
+  },
+  {
+    "name": "Int.le_max_right",
+    "signature": "Int.le_max_right (a b : Int) : b ≤ max a b"
+  },
+  {
+    "name": "Int.le_of_dvd",
+    "signature": "Int.le_of_dvd {a b : Int} (bpos : 0 < b) (H : a ∣ b) : a ≤ b"
+  },
+  {
+    "name": "Int.le_of_lt",
+    "signature": "Int.le_of_lt {a b : Int} (h : a < b) : a ≤ b"
+  },
+  {
+    "name": "Int.le_of_mul_le_mul_left",
+    "signature": "Int.le_of_mul_le_mul_left {a b c : Int} (w : a * b ≤ a * c) (h : 0 < a) : b ≤ c"
+  },
+  {
+    "name": "Int.le_of_mul_le_mul_right",
+    "signature": "Int.le_of_mul_le_mul_right {a b c : Int} (w : b * a ≤ c * a) (h : 0 < a) : b ≤ c"
+  },
+  {
+    "name": "Int.le_of_not_gt",
+    "signature": "Int.le_of_not_gt {a b : Int} (h : ¬a > b) : a ≤ b"
+  },
+  {
+    "name": "Int.le_refl",
+    "signature": "Int.le_refl (a : Int) : a ≤ a"
+  },
+  {
+    "name": "Int.le_rfl",
+    "signature": "Int.le_rfl {a : Int} : a ≤ a"
+  },
+  {
+    "name": "Int.le_total",
+    "signature": "Int.le_total (a b : Int) : a ≤ b ∨ b ≤ a"
+  },
+  {
+    "name": "Int.le_trans",
+    "signature": "Int.le_trans {a b c : Int} (h₁ : a ≤ b) (h₂ : b ≤ c) : a ≤ c"
+  },
+  {
+    "name": "Int.lt_irrefl",
+    "signature": "Int.lt_irrefl (a : Int) : ¬a < a"
+  },
+  {
+    "name": "Int.lt_of_le_of_lt",
+    "signature": "Int.lt_of_le_of_lt {a b c : Int} (h₁ : a ≤ b) (h₂ : b < c) : a < c"
+  },
+  {
+    "name": "Int.lt_of_lt_of_le",
+    "signature": "Int.lt_of_lt_of_le {a b c : Int} (h₁ : a < b) (h₂ : b ≤ c) : a < c"
+  },
+  {
+    "name": "Int.lt_of_mul_lt_mul_left",
+    "signature": "Int.lt_of_mul_lt_mul_left {a b c : Int} (w : a * b < a * c) (h : 0 ≤ a) : b < c"
+  },
+  {
+    "name": "Int.lt_of_not_ge",
+    "signature": "Int.lt_of_not_ge {a b : Int} (h : ¬a ≤ b) : b < a"
+  },
+  {
+    "name": "Int.lt_trans",
+    "signature": "Int.lt_trans {a b c : Int} (h₁ : a < b) (h₂ : b < c) : a < c"
+  },
+  {
+    "name": "Int.max_eq_left",
+    "signature": "Int.max_eq_left {a b : Int} (h : b ≤ a) : max a b = a"
+  },
+  {
+    "name": "Int.max_eq_right",
+    "signature": "Int.max_eq_right {a b : Int} (h : a ≤ b) : max a b = b"
+  },
+  {
+    "name": "Int.max_le",
+    "signature": "Int.max_le {a b c : Int} : max a b ≤ c ↔ a ≤ c ∧ b ≤ c"
+  },
+  {
+    "name": "Int.min_eq_left",
+    "signature": "Int.min_eq_left {a b : Int} (h : a ≤ b) : min a b = a"
+  },
+  {
+    "name": "Int.min_eq_right",
+    "signature": "Int.min_eq_right {a b : Int} (h : b ≤ a) : min a b = b"
+  },
+  {
+    "name": "Int.mul_add",
+    "signature": "Int.mul_add (a b c : Int) : a * (b + c) = a * b + a * c"
+  },
+  {
+    "name": "Int.mul_assoc",
+    "signature": "Int.mul_assoc (a b c : Int) : a * b * c = a * (b * c)"
+  },
+  {
+    "name": "Int.mul_comm",
+    "signature": "Int.mul_comm (a b : Int) : a * b = b * a"
+  },
+  {
+    "name": "Int.mul_dvd_mul",
+    "signature": "Int.mul_dvd_mul {a b c d : Int} : a ∣ b → c ∣ d → a * c ∣ b * d"
+  },
+  {
+    "name": "Int.mul_eq_mul_left_iff",
+    "signature": "Int.mul_eq_mul_left_iff {a b c : Int} (h : c ≠ 0) : c * a = c * b ↔ a = b"
+  },
+  {
+    "name": "Int.mul_eq_mul_right_iff",
+    "signature": "Int.mul_eq_mul_right_iff {a b c : Int} (h : c ≠ 0) : a * c = b * c ↔ a = b"
+  },
+  {
+    "name": "Int.mul_eq_zero",
+    "signature": "Int.mul_eq_zero {a b : Int} : a * b = 0 ↔ a = 0 ∨ b = 0"
+  },
+  {
+    "name": "Int.mul_le_mul",
+    "signature": "Int.mul_le_mul {a b c d : Int} (hac : a ≤ c) (hbd : b ≤ d) (nn_b : 0 ≤ b) (nn_c : 0 ≤ c) : a * b ≤ c * d"
+  },
+  {
+    "name": "Int.mul_le_mul_left",
+    "signature": "Int.mul_le_mul_left {a b c : Int} (ha : 0 < a) : a * b ≤ a * c ↔ b ≤ c"
+  },
+  {
+    "name": "Int.mul_le_mul_of_nonneg_left",
+    "signature": "Int.mul_le_mul_of_nonneg_left {a b c : Int} (h₁ : a ≤ b) (h₂ : 0 ≤ c) : c * a ≤ c * b"
+  },
+  {
+    "name": "Int.mul_le_mul_of_nonneg_right",
+    "signature": "Int.mul_le_mul_of_nonneg_right {a b c : Int} (h₁ : a ≤ b) (h₂ : 0 ≤ c) : a * c ≤ b * c"
+  },
+  {
+    "name": "Int.mul_le_mul_right",
+    "signature": "Int.mul_le_mul_right {a b c : Int} (ha : 0 < a) : b * a ≤ c * a ↔ b ≤ c"
+  },
+  {
+    "name": "Int.mul_left_comm",
+    "signature": "Int.mul_left_comm (a b c : Int) : a * (b * c) = b * (a * c)"
+  },
+  {
+    "name": "Int.mul_lt_mul_of_pos_left",
+    "signature": "Int.mul_lt_mul_of_pos_left {a b c : Int} (h₁ : a < b) (h₂ : 0 < c) : c * a < c * b"
+  },
+  {
+    "name": "Int.mul_lt_mul_of_pos_right",
+    "signature": "Int.mul_lt_mul_of_pos_right {a b c : Int} (h₁ : a < b) (h₂ : 0 < c) : a * c < b * c"
+  },
+  {
+    "name": "Int.mul_ne_zero",
+    "signature": "Int.mul_ne_zero {a b : Int} (a0 : a ≠ 0) (b0 : b ≠ 0) : a * b ≠ 0"
+  },
+  {
+    "name": "Int.mul_ne_zero_iff",
+    "signature": "Int.mul_ne_zero_iff {a b : Int} : a * b ≠ 0 ↔ a ≠ 0 ∧ b ≠ 0"
+  },
+  {
+    "name": "Int.mul_neg",
+    "signature": "Int.mul_neg (a b : Int) : a * -b = -(a * b)"
+  },
+  {
+    "name": "Int.mul_nonneg",
+    "signature": "Int.mul_nonneg {a b : Int} (ha : 0 ≤ a) (hb : 0 ≤ b) : 0 ≤ a * b"
+  },
+  {
+    "name": "Int.mul_nonneg_of_nonpos_of_nonpos",
+    "signature": "Int.mul_nonneg_of_nonpos_of_nonpos {a b : Int} (ha : a ≤ 0) (hb : b ≤ 0) : 0 ≤ a * b"
+  },
+  {
+    "name": "Int.mul_one",
+    "signature": "Int.mul_one (a : Int) : a * 1 = a"
+  },
+  {
+    "name": "Int.mul_pos",
+    "signature": "Int.mul_pos {a b : Int} (ha : 0 < a) (hb : 0 < b) : 0 < a * b"
+  },
+  {
+    "name": "Int.mul_right_comm",
+    "signature": "Int.mul_right_comm (a b c : Int) : a * b * c = a * c * b"
+  },
+  {
+    "name": "Int.mul_sub",
+    "signature": "Int.mul_sub (a b c : Int) : a * (b - c) = a * b - a * c"
+  },
+  {
+    "name": "Int.mul_zero",
+    "signature": "Int.mul_zero (a : Int) : a * 0 = 0"
+  },
+  {
+    "name": "Int.natCast_add",
+    "signature": "Int.natCast_add (n m : Nat) : ↑(n + m) = ↑n + ↑m"
+  },
+  {
+    "name": "Int.natCast_mul",
+    "signature": "Int.natCast_mul (n m : Nat) : ↑(n * m) = ↑n * ↑m"
+  },
+  {
+    "name": "Int.natCast_nonneg",
+    "signature": "Int.natCast_nonneg (n : Nat) : 0 ≤ ↑n"
+  },
+  {
+    "name": "Int.natCast_one",
+    "signature": "Int.natCast_one : ↑1 = 1"
+  },
+  {
+    "name": "Int.natCast_sub",
+    "signature": "Int.natCast_sub {n m : Nat} : n ≤ m → ↑(m - n) = ↑m - ↑n"
+  },
+  {
+    "name": "Int.natCast_zero",
+    "signature": "Int.natCast_zero : ↑0 = 0"
+  },
+  {
+    "name": "Int.neg_add",
+    "signature": "Int.neg_add {a b : Int} : -(a + b) = -a + -b"
+  },
+  {
+    "name": "Int.neg_mul",
+    "signature": "Int.neg_mul (a b : Int) : -a * b = -(a * b)"
+  },
+  {
+    "name": "Int.neg_neg",
+    "signature": "Int.neg_neg (a : Int) : - -a = a"
+  },
+  {
+    "name": "Int.neg_zero",
+    "signature": "Int.neg_zero : -0 = 0"
+  },
+  {
+    "name": "Int.not_le",
+    "signature": "Int.not_le {a b : Int} : ¬a ≤ b ↔ b < a"
+  },
+  {
+    "name": "Int.not_lt",
+    "signature": "Int.not_lt {a b : Int} : ¬a < b ↔ b ≤ a"
+  },
+  {
+    "name": "Int.pow_mul",
+    "signature": "Int.pow_mul {a : Int} {n m : Nat} : a ^ (n * m) = (a ^ n) ^ m"
+  },
+  {
+    "name": "Int.pow_one",
+    "signature": "Int.pow_one (a : Int) : a ^ 1 = a"
+  },
+  {
+    "name": "Int.pow_pos",
+    "signature": "Int.pow_pos {n : Int} {m : Nat} : 0 < n → 0 < n ^ m"
+  },
+  {
+    "name": "Int.pow_succ",
+    "signature": "Int.pow_succ (m : Int) (n : Nat) : m ^ n.succ = m ^ n * m"
+  },
+  {
+    "name": "Int.pow_zero",
+    "signature": "Int.pow_zero (m : Int) : m ^ 0 = 1"
+  },
+  {
+    "name": "Int.rec",
+    "signature": "Int.rec.{u} {motive : Int → Sort u} (ofNat : (a : Nat) → motive (Int.ofNat a))\n  (negSucc : (a : Nat) → motive (Int.negSucc a)) (t : Int) : motive t"
+  },
+  {
+    "name": "Int.recOn",
+    "signature": "Int.recOn.{u} {motive : Int → Sort u} (t : Int) (ofNat : (a : Nat) → motive (Int.ofNat a))\n  (negSucc : (a : Nat) → motive (Int.negSucc a)) : motive t"
+  },
+  {
+    "name": "Int.sq_nonneg",
+    "signature": "Int.sq_nonneg (m : Int) : 0 ≤ m ^ 2"
+  },
+  {
+    "name": "Int.sub",
+    "signature": "Int.sub (m n : Int) : Int"
+  },
+  {
+    "name": "Int.sub_add_cancel",
+    "signature": "Int.sub_add_cancel (a b : Int) : a - b + b = a"
+  },
+  {
+    "name": "Int.sub_eq_add_neg",
+    "signature": "Int.sub_eq_add_neg {a b : Int} : a - b = a + -b"
+  },
+  {
+    "name": "Int.sub_le_self",
+    "signature": "Int.sub_le_self (a : Int) {b : Int} (h : 0 ≤ b) : a - b ≤ a"
+  },
+  {
+    "name": "Int.sub_mul",
+    "signature": "Int.sub_mul (a b c : Int) : (a - b) * c = a * c - b * c"
+  },
+  {
+    "name": "Int.sub_nonneg",
+    "signature": "Int.sub_nonneg {a b : Int} : 0 ≤ a - b ↔ b ≤ a"
+  },
+  {
+    "name": "Int.sub_self",
+    "signature": "Int.sub_self (a : Int) : a - a = 0"
+  },
+  {
+    "name": "Int.sub_sub",
+    "signature": "Int.sub_sub (a b c : Int) : a - b - c = a - (b + c)"
+  },
+  {
+    "name": "Int.sub_zero",
+    "signature": "Int.sub_zero (a : Int) : a - 0 = a"
+  },
+  {
+    "name": "Int.toNat",
+    "signature": "Int.toNat : Int → Nat"
+  },
+  {
+    "name": "Int.toNat_of_nonneg",
+    "signature": "Int.toNat_of_nonneg {a : Int} (h : 0 ≤ a) : ↑a.toNat = a"
+  },
+  {
+    "name": "Int.two_mul",
+    "signature": "Int.two_mul (n : Int) : 2 * n = n + n"
+  },
+  {
+    "name": "Int.zero_add",
+    "signature": "Int.zero_add (a : Int) : 0 + a = a"
+  },
+  {
+    "name": "Int.zero_mul",
+    "signature": "Int.zero_mul (a : Int) : 0 * a = 0"
+  },
+  {
+    "name": "Int.zero_ne_one",
+    "signature": "Int.zero_ne_one : 0 ≠ 1"
+  },
+  {
+    "name": "List.Nodup",
+    "signature": "List.Nodup.{u} {α : Type u} : List α → Prop"
+  },
+  {
+    "name": "List.Pairwise",
+    "signature": "List.Pairwise.{u} {α : Type u} (R : α → α → Prop) : List α → Prop"
+  },
+  {
+    "name": "List.Perm",
+    "signature": "List.Perm.{u} {α : Type u} : List α → List α → Prop"
+  },
+  {
+    "name": "List.Perm.cons",
+    "signature": "List.Perm.cons.{u} {α : Type u} (x : α) {l₁ l₂ : List α} : l₁.Perm l₂ → (x :: l₁).Perm (x :: l₂)"
+  },
+  {
+    "name": "List.Perm.length_eq",
+    "signature": "List.Perm.length_eq.{u_1} {α : Type u_1} {l₁ l₂ : List α} (p : l₁.Perm l₂) : l₁.length = l₂.length"
+  },
+  {
+    "name": "List.Perm.nil",
+    "signature": "List.Perm.nil.{u} {α : Type u} : [].Perm []"
+  },
+  {
+    "name": "List.Perm.swap",
+    "signature": "List.Perm.swap.{u} {α : Type u} (x y : α) (l : List α) : (y :: x :: l).Perm (x :: y :: l)"
+  },
+  {
+    "name": "List.Perm.symm",
+    "signature": "List.Perm.symm.{u_1} {α : Type u_1} {l₁ l₂ : List α} (h : l₁.Perm l₂) : l₂.Perm l₁"
+  },
+  {
+    "name": "List.Perm.trans",
+    "signature": "List.Perm.trans.{u} {α : Type u} {l₁ l₂ l₃ : List α} : l₁.Perm l₂ → l₂.Perm l₃ → l₁.Perm l₃"
+  },
+  {
+    "name": "List.Sublist",
+    "signature": "List.Sublist.{u_1} {α : Type u_1} : List α → List α → Prop"
+  },
+  {
+    "name": "List.cons",
+    "signature": "List.cons.{u} {α : Type u} (head : α) (tail : List α) : List α"
+  },
+  {
+    "name": "List.cons_append",
+    "signature": "List.cons_append.{u} {α : Type u} {a : α} {as bs : List α} : a :: as ++ bs = a :: (as ++ bs)"
+  },
+  {
+    "name": "List.drop",
+    "signature": "List.drop.{u} {α : Type u} (n : Nat) (xs : List α) : List α"
+  },
+  {
+    "name": "List.foldl_append",
+    "signature": "List.foldl_append.{u_1, u_2} {α : Type u_1} {β : Type u_2} {f : β → α → β} {b : β} {l l' : List α} :\n  List.foldl f b (l ++ l') = List.foldl f (List.foldl f b l) l'"
+  },
+  {
+    "name": "List.foldl_cons",
+    "signature": "List.foldl_cons.{u, v} {α : Type u} {β : Type v} {a : α} {l : List α} {f : β → α → β} {b : β} :\n  List.foldl f b (a :: l) = List.foldl f (f b a) l"
+  },
+  {
+    "name": "List.foldl_nil",
+    "signature": "List.foldl_nil.{u_1, u_2} {α✝ : Type u_1} {β✝ : Type u_2} {f : α✝ → β✝ → α✝} {b : α✝} : List.foldl f b [] = b"
+  },
+  {
+    "name": "List.foldr_cons",
+    "signature": "List.foldr_cons.{u, v} {α : Type u} {β : Type v} {a : α} {l : List α} {f : α → β → β} {b : β} :\n  List.foldr f b (a :: l) = f a (List.foldr f b l)"
+  },
+  {
+    "name": "List.foldr_nil",
+    "signature": "List.foldr_nil.{u_1, u_2} {α✝ : Type u_1} {α✝¹ : Type u_2} {f : α✝ → α✝¹ → α✝¹} {b : α✝¹} : List.foldr f b [] = b"
+  },
+  {
+    "name": "List.head",
+    "signature": "List.head.{u} {α : Type u} (as : List α) : as ≠ [] → α"
+  },
+  {
+    "name": "List.head_cons",
+    "signature": "List.head_cons.{u} {α : Type u} {a : α} {l : List α} {h : a :: l ≠ []} : (a :: l).head h = a"
+  },
+  {
+    "name": "List.le_antisymm",
+    "signature": "List.le_antisymm.{u_1} {α : Type u_1} [LT α] [i : Std.Trichotomous fun x1 x2 => x1 < x2] {as bs : List α} (h₁ : as ≤ bs)\n  (h₂ : bs ≤ as) : as = bs"
+  },
+  {
+    "name": "List.le_of_lt",
+    "signature": "List.le_of_lt.{u_1} {α : Type u_1} [LT α] [i : Std.Asymm fun x1 x2 => x1 < x2] {l₁ l₂ : List α} (h : l₁ < l₂) : l₁ ≤ l₂"
+  },
+  {
+    "name": "List.le_refl",
+    "signature": "List.le_refl.{u_1} {α : Type u_1} [LT α] [i₀ : Std.Irrefl fun x1 x2 => x1 < x2] (l : List α) : l ≤ l"
+  },
+  {
+    "name": "List.le_total",
+    "signature": "List.le_total.{u_1} {α : Type u_1} [LT α] [i : Std.Asymm fun x1 x2 => x1 < x2] (l₁ l₂ : List α) : l₁ ≤ l₂ ∨ l₂ ≤ l₁"
+  },
+  {
+    "name": "List.le_trans",
+    "signature": "List.le_trans.{u_1} {α : Type u_1} [LT α] [LE α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] {l₁ l₂ l₃ : List α}\n  (h₁ : l₁ ≤ l₂) (h₂ : l₂ ≤ l₃) : l₁ ≤ l₃"
+  },
+  {
+    "name": "List.length",
+    "signature": "List.length.{u_1} {α : Type u_1} : List α → Nat"
+  },
+  {
+    "name": "List.length_append",
+    "signature": "List.length_append.{u} {α : Type u} {as bs : List α} : (as ++ bs).length = as.length + bs.length"
+  },
+  {
+    "name": "List.length_cons",
+    "signature": "List.length_cons.{u} {α : Type u} {a : α} {as : List α} : (a :: as).length = as.length + 1"
+  },
+  {
+    "name": "List.length_flatten",
+    "signature": "List.length_flatten.{u_1} {α : Type u_1} {L : List (List α)} : L.flatten.length = (List.map List.length L).sum"
+  },
+  {
+    "name": "List.length_map",
+    "signature": "List.length_map.{u_1, u_2} {α : Type u_1} {β : Type u_2} {as : List α} (f : α → β) : (List.map f as).length = as.length"
+  },
+  {
+    "name": "List.length_nil",
+    "signature": "List.length_nil.{u} {α : Type u} : [].length = 0"
+  },
+  {
+    "name": "List.length_reverse",
+    "signature": "List.length_reverse.{u_1} {α : Type u_1} {as : List α} : as.reverse.length = as.length"
+  },
+  {
+    "name": "List.lt_irrefl",
+    "signature": "List.lt_irrefl.{u_1} {α : Type u_1} [LT α] [Std.Irrefl fun x1 x2 => x1 < x2] (l : List α) : ¬l < l"
+  },
+  {
+    "name": "List.lt_of_le_of_lt",
+    "signature": "List.lt_of_le_of_lt.{u_1} {α : Type u_1} [LT α] [LE α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] {l₁ l₂ l₃ : List α}\n  (h₁ : l₁ ≤ l₂) (h₂ : l₂ < l₃) : l₁ < l₃"
+  },
+  {
+    "name": "List.lt_trans",
+    "signature": "List.lt_trans.{u_1} {α : Type u_1} [LT α]\n  [i₁ : Trans (fun x1 x2 => x1 < x2) (fun x1 x2 => x1 < x2) fun x1 x2 => x1 < x2] {l₁ l₂ l₃ : List α} (h₁ : l₁ < l₂)\n  (h₂ : l₂ < l₃) : l₁ < l₃"
+  },
+  {
+    "name": "List.map",
+    "signature": "List.map.{u_1, u_2} {α : Type u_1} {β : Type u_2} (f : α → β) (l : List α) : List β"
+  },
+  {
+    "name": "List.map_append",
+    "signature": "List.map_append.{u_1, u_2} {α : Type u_1} {β : Type u_2} {f : α → β} {l₁ l₂ : List α} :\n  List.map f (l₁ ++ l₂) = List.map f l₁ ++ List.map f l₂"
+  },
+  {
+    "name": "List.map_cons",
+    "signature": "List.map_cons.{u, v} {α : Type u} {β : Type v} {f : α → β} {a : α} {l : List α} :\n  List.map f (a :: l) = f a :: List.map f l"
+  },
+  {
+    "name": "List.map_id",
+    "signature": "List.map_id.{u_1} {α : Type u_1} (l : List α) : List.map id l = l"
+  },
+  {
+    "name": "List.map_inj_left",
+    "signature": "List.map_inj_left.{u_1, u_2} {α : Type u_1} {β : Type u_2} {l : List α} {f g : α → β} :\n  List.map f l = List.map g l ↔ ∀ (a : α), a ∈ l → f a = g a"
+  },
+  {
+    "name": "List.map_map",
+    "signature": "List.map_map.{u_1, u_2, u_3} {β : Type u_1} {γ : Type u_2} {α : Type u_3} {g : β → γ} {f : α → β} {l : List α} :\n  List.map g (List.map f l) = List.map (g ∘ f) l"
+  },
+  {
+    "name": "List.map_nil",
+    "signature": "List.map_nil.{u, v} {α : Type u} {β : Type v} {f : α → β} : List.map f [] = []"
+  },
+  {
+    "name": "List.map_take",
+    "signature": "List.map_take.{u_1, u_2} {α : Type u_1} {β : Type u_2} {f : α → β} {l : List α} {i : Nat} :\n  List.map f (List.take i l) = List.take i (List.map f l)"
+  },
+  {
+    "name": "List.max",
+    "signature": "List.max.{u} {α : Type u} [Max α] (l : List α) (h : l ≠ []) : α"
+  },
+  {
+    "name": "List.mem_append",
+    "signature": "List.mem_append.{u_1} {α : Type u_1} {a : α} {s t : List α} : a ∈ s ++ t ↔ a ∈ s ∨ a ∈ t"
+  },
+  {
+    "name": "List.mem_cons",
+    "signature": "List.mem_cons.{u_1} {α✝ : Type u_1} {b : α✝} {l : List α✝} {a : α✝} : a ∈ b :: l ↔ a = b ∨ a ∈ l"
+  },
+  {
+    "name": "List.mem_iff_append",
+    "signature": "List.mem_iff_append.{u_1} {α : Type u_1} {a : α} {l : List α} : a ∈ l ↔ ∃ s t, l = s ++ a :: t"
+  },
+  {
+    "name": "List.mem_map",
+    "signature": "List.mem_map.{u_1, u_2} {α : Type u_1} {β : Type u_2} {b : β} {f : α → β} {l : List α} :\n  b ∈ List.map f l ↔ ∃ a, a ∈ l ∧ f a = b"
+  },
+  {
+    "name": "List.mem_reverse",
+    "signature": "List.mem_reverse.{u_1} {α : Type u_1} {x : α} {as : List α} : x ∈ as.reverse ↔ x ∈ as"
+  },
+  {
+    "name": "List.min",
+    "signature": "List.min.{u} {α : Type u} [Min α] (l : List α) (h : l ≠ []) : α"
+  },
+  {
+    "name": "List.nil",
+    "signature": "List.nil.{u} {α : Type u} : List α"
+  },
+  {
+    "name": "List.nil_append",
+    "signature": "List.nil_append.{u} {α : Type u} (as : List α) : [] ++ as = as"
+  },
+  {
+    "name": "List.nodup_cons",
+    "signature": "List.nodup_cons.{u_1} {α : Type u_1} {a : α} {l : List α} : (a :: l).Nodup ↔ ¬a ∈ l ∧ l.Nodup"
+  },
+  {
+    "name": "List.not_le",
+    "signature": "List.not_le.{u_1} {α : Type u_1} [LT α] {l₁ l₂ : List α} : ¬l₁ ≤ l₂ ↔ l₂ < l₁"
+  },
+  {
+    "name": "List.not_lt",
+    "signature": "List.not_lt.{u_1} {α : Type u_1} [LT α] {l₁ l₂ : List α} : ¬l₁ < l₂ ↔ l₂ ≤ l₁"
+  },
+  {
+    "name": "List.pairwise_cons",
+    "signature": "List.pairwise_cons.{u} {α : Type u} {R : α → α → Prop} {a : α} {l : List α} :\n  List.Pairwise R (a :: l) ↔ (∀ (a' : α), a' ∈ l → R a a') ∧ List.Pairwise R l"
+  },
+  {
+    "name": "List.rec",
+    "signature": "List.rec.{u_1, u} {α : Type u} {motive : List α → Sort u_1} (nil : motive [])\n  (cons : (head : α) → (tail : List α) → motive tail → motive (head :: tail)) (t : List α) : motive t"
+  },
+  {
+    "name": "List.recOn",
+    "signature": "List.recOn.{u_1, u} {α : Type u} {motive : List α → Sort u_1} (t : List α) (nil : motive [])\n  (cons : (head : α) → (tail : List α) → motive tail → motive (head :: tail)) : motive t"
+  },
+  {
+    "name": "List.replicate_succ",
+    "signature": "List.replicate_succ.{u} {α : Type u} {a : α} {n : Nat} : List.replicate (n + 1) a = a :: List.replicate n a"
+  },
+  {
+    "name": "List.reverse",
+    "signature": "List.reverse.{u} {α : Type u} (as : List α) : List α"
+  },
+  {
+    "name": "List.reverse_append",
+    "signature": "List.reverse_append.{u_1} {α : Type u_1} {as bs : List α} : (as ++ bs).reverse = bs.reverse ++ as.reverse"
+  },
+  {
+    "name": "List.reverse_cons",
+    "signature": "List.reverse_cons.{u} {α : Type u} {a : α} {as : List α} : (a :: as).reverse = as.reverse ++ [a]"
+  },
+  {
+    "name": "List.reverse_inj",
+    "signature": "List.reverse_inj.{u_1} {α : Type u_1} {xs ys : List α} : xs.reverse = ys.reverse ↔ xs = ys"
+  },
+  {
+    "name": "List.reverse_nil",
+    "signature": "List.reverse_nil.{u} {α : Type u} : [].reverse = []"
+  },
+  {
+    "name": "List.reverse_reverse",
+    "signature": "List.reverse_reverse.{u_1} {α : Type u_1} (as : List α) : as.reverse.reverse = as"
+  },
+  {
+    "name": "List.singleton_append",
+    "signature": "List.singleton_append.{u_1} {α✝ : Type u_1} {x : α✝} {l : List α✝} : [x] ++ l = x :: l"
+  },
+  {
+    "name": "List.sum",
+    "signature": "List.sum.{u_1} {α : Type u_1} [Add α] [Zero α] : List α → α"
+  },
+  {
+    "name": "Nat.add_mod",
+    "signature": "Nat.add_mod (a b n : Nat) : (a + b) % n = (a % n + b % n) % n"
+  },
+  {
+    "name": "Nat.add_mod_mod",
+    "signature": "Nat.add_mod_mod (m n k : Nat) : (m + n % k) % k = (m + n) % k"
+  },
+  {
+    "name": "Nat.add_mul",
+    "signature": "Nat.add_mul (n m k : Nat) : (n + m) * k = n * k + m * k"
+  },
+  {
+    "name": "Nat.add_mul_div_left",
+    "signature": "Nat.add_mul_div_left (x z : Nat) {y : Nat} (H : 0 < y) : (x + y * z) / y = x / y + z"
+  },
+  {
+    "name": "Nat.add_mul_div_right",
+    "signature": "Nat.add_mul_div_right (x y : Nat) {z : Nat} (H : 0 < z) : (x + y * z) / z = x / z + y"
+  },
+  {
+    "name": "Nat.add_right_cancel",
+    "signature": "Nat.add_right_cancel {n m k : Nat} (h : n + m = k + m) : n = k"
+  },
+  {
+    "name": "Nat.add_right_comm",
+    "signature": "Nat.add_right_comm (n m k : Nat) : n + m + k = n + k + m"
+  },
+  {
+    "name": "Nat.add_sub_assoc",
+    "signature": "Nat.add_sub_assoc {m k : Nat} (h : k ≤ m) (n : Nat) : n + m - k = n + (m - k)"
+  },
+  {
+    "name": "Nat.add_sub_cancel",
+    "signature": "Nat.add_sub_cancel (n m : Nat) : n + m - m = n"
+  },
+  {
+    "name": "Nat.add_sub_cancel_left",
+    "signature": "Nat.add_sub_cancel_left (n m : Nat) : n + m - n = m"
+  },
+  {
+    "name": "Nat.add_sub_cancel_right",
+    "signature": "Nat.add_sub_cancel_right (n m : Nat) : n + m - m = n"
+  },
+  {
+    "name": "Nat.add_succ",
+    "signature": "Nat.add_succ (n m : Nat) : n + m.succ = (n + m).succ"
+  },
+  {
+    "name": "Nat.add_zero",
+    "signature": "Nat.add_zero (n : Nat) : n + 0 = n"
+  },
+  {
+    "name": "Nat.and_assoc",
+    "signature": "Nat.and_assoc (x y z : Nat) : x &&& y &&& z = x &&& (y &&& z)"
+  },
+  {
+    "name": "Nat.and_comm",
+    "signature": "Nat.and_comm (x y : Nat) : x &&& y = y &&& x"
+  },
+  {
+    "name": "Nat.casesOn",
+    "signature": "Nat.casesOn.{u} {motive : Nat → Sort u} (t : Nat) (zero : motive Nat.zero) (succ : (n : Nat) → motive n.succ) : motive t"
+  },
+  {
+    "name": "Nat.div_add_mod",
+    "signature": "Nat.div_add_mod (m n : Nat) : n * (m / n) + m % n = m"
+  },
+  {
+    "name": "Nat.div_div_eq_div_mul",
+    "signature": "Nat.div_div_eq_div_mul (m n k : Nat) : m / n / k = m / (n * k)"
+  },
+  {
+    "name": "Nat.div_eq_of_lt",
+    "signature": "Nat.div_eq_of_lt {a b : Nat} (h₀ : a < b) : a / b = 0"
+  },
+  {
+    "name": "Nat.div_lt_iff_lt_mul",
+    "signature": "Nat.div_lt_iff_lt_mul {k x y : Nat} (Hk : 0 < k) : x / k < y ↔ x < y * k"
+  },
+  {
+    "name": "Nat.div_mul_le_self",
+    "signature": "Nat.div_mul_le_self (m n : Nat) : m / n * n ≤ m"
+  },
+  {
+    "name": "Nat.dvd_add",
+    "signature": "Nat.dvd_add {a b c : Nat} (h₁ : a ∣ b) (h₂ : a ∣ c) : a ∣ b + c"
+  },
+  {
+    "name": "Nat.dvd_add_iff_left",
+    "signature": "Nat.dvd_add_iff_left {k m n : Nat} (h : k ∣ n) : k ∣ m ↔ k ∣ m + n"
+  },
+  {
+    "name": "Nat.dvd_add_iff_right",
+    "signature": "Nat.dvd_add_iff_right {k m n : Nat} (h : k ∣ m) : k ∣ n ↔ k ∣ m + n"
+  },
+  {
+    "name": "Nat.dvd_gcd",
+    "signature": "Nat.dvd_gcd {k m n : Nat} : k ∣ m → k ∣ n → k ∣ m.gcd n"
+  },
+  {
+    "name": "Nat.dvd_mod_iff",
+    "signature": "Nat.dvd_mod_iff {k m n : Nat} (h : k ∣ n) : k ∣ m % n ↔ k ∣ m"
+  },
+  {
+    "name": "Nat.dvd_mul_left",
+    "signature": "Nat.dvd_mul_left (a b : Nat) : a ∣ b * a"
+  },
+  {
+    "name": "Nat.dvd_mul_right",
+    "signature": "Nat.dvd_mul_right (a b : Nat) : a ∣ a * b"
+  },
+  {
+    "name": "Nat.dvd_of_mod_eq_zero",
+    "signature": "Nat.dvd_of_mod_eq_zero {m n : Nat} (H : n % m = 0) : m ∣ n"
+  },
+  {
+    "name": "Nat.dvd_refl",
+    "signature": "Nat.dvd_refl (a : Nat) : a ∣ a"
+  },
+  {
+    "name": "Nat.dvd_sub",
+    "signature": "Nat.dvd_sub {k m n : Nat} (h₁ : k ∣ m) (h₂ : k ∣ n) : k ∣ m - n"
+  },
+  {
+    "name": "Nat.dvd_sub_iff_left",
+    "signature": "Nat.dvd_sub_iff_left {m n k : Nat} (hkn : k ≤ n) (h : m ∣ k) : m ∣ n - k ↔ m ∣ n"
+  },
+  {
+    "name": "Nat.dvd_trans",
+    "signature": "Nat.dvd_trans {a b c : Nat} (h₁ : a ∣ b) (h₂ : b ∣ c) : a ∣ c"
+  },
+  {
+    "name": "Nat.eq_of_mul_eq_mul_left",
+    "signature": "Nat.eq_of_mul_eq_mul_left {m k n : Nat} (hn : 0 < n) (h : n * m = n * k) : m = k"
+  },
+  {
+    "name": "Nat.eq_of_mul_eq_mul_right",
+    "signature": "Nat.eq_of_mul_eq_mul_right {n m k : Nat} (hm : 0 < m) (h : n * m = k * m) : n = k"
+  },
+  {
+    "name": "Nat.eq_zero_of_add_eq_zero_left",
+    "signature": "Nat.eq_zero_of_add_eq_zero_left {n m : Nat} (h : n + m = 0) : m = 0"
+  },
+  {
+    "name": "Nat.eq_zero_of_add_eq_zero_right",
+    "signature": "Nat.eq_zero_of_add_eq_zero_right {n m : Nat} (h : n + m = 0) : n = 0"
+  },
+  {
+    "name": "Nat.gcd",
+    "signature": "Nat.gcd (m n : Nat) : Nat"
+  },
+  {
+    "name": "Nat.gcd_dvd_left",
+    "signature": "Nat.gcd_dvd_left (m n : Nat) : m.gcd n ∣ m"
+  },
+  {
+    "name": "Nat.gcd_dvd_right",
+    "signature": "Nat.gcd_dvd_right (m n : Nat) : m.gcd n ∣ n"
+  },
+  {
+    "name": "Nat.gcd_rec",
+    "signature": "Nat.gcd_rec (m n : Nat) : m.gcd n = (n % m).gcd m"
+  },
+  {
+    "name": "Nat.le_add_left",
+    "signature": "Nat.le_add_left (n m : Nat) : n ≤ m + n"
+  },
+  {
+    "name": "Nat.le_add_right",
+    "signature": "Nat.le_add_right (n k : Nat) : n ≤ n + k"
+  },
+  {
+    "name": "Nat.le_antisymm",
+    "signature": "Nat.le_antisymm {n m : Nat} (h₁ : n ≤ m) (h₂ : m ≤ n) : n = m"
+  },
+  {
+    "name": "Nat.le_div_iff_mul_le",
+    "signature": "Nat.le_div_iff_mul_le {k x y : Nat} (k0 : 0 < k) : x ≤ y / k ↔ x * k ≤ y"
+  },
+  {
+    "name": "Nat.le_max_left",
+    "signature": "Nat.le_max_left (a b : Nat) : a ≤ max a b"
+  },
+  {
+    "name": "Nat.le_max_right",
+    "signature": "Nat.le_max_right (a b : Nat) : b ≤ max a b"
+  },
+  {
+    "name": "Nat.le_mul_of_pos_left",
+    "signature": "Nat.le_mul_of_pos_left {n : Nat} (m : Nat) (h : 0 < n) : m ≤ n * m"
+  },
+  {
+    "name": "Nat.le_mul_of_pos_right",
+    "signature": "Nat.le_mul_of_pos_right {m : Nat} (n : Nat) (h : 0 < m) : n ≤ n * m"
+  },
+  {
+    "name": "Nat.le_of_dvd",
+    "signature": "Nat.le_of_dvd {m n : Nat} (h : 0 < n) : m ∣ n → m ≤ n"
+  },
+  {
+    "name": "Nat.le_of_lt",
+    "signature": "Nat.le_of_lt {n m : Nat} : n < m → n ≤ m"
+  },
+  {
+    "name": "Nat.le_of_mul_le_mul_left",
+    "signature": "Nat.le_of_mul_le_mul_left {a b c : Nat} (h : c * a ≤ c * b) (hc : 0 < c) : a ≤ b"
+  },
+  {
+    "name": "Nat.le_of_mul_le_mul_right",
+    "signature": "Nat.le_of_mul_le_mul_right {a b c : Nat} (h : a * c ≤ b * c) (hc : 0 < c) : a ≤ b"
+  },
+  {
+    "name": "Nat.le_of_not_gt",
+    "signature": "Nat.le_of_not_gt {a b : Nat} : ¬b > a → b ≤ a"
+  },
+  {
+    "name": "Nat.le_of_not_lt",
+    "signature": "Nat.le_of_not_lt {a b : Nat} : ¬a < b → b ≤ a"
+  },
+  {
+    "name": "Nat.le_refl",
+    "signature": "Nat.le_refl (n : Nat) : n ≤ n"
+  },
+  {
+    "name": "Nat.le_total",
+    "signature": "Nat.le_total (m n : Nat) : m ≤ n ∨ n ≤ m"
+  },
+  {
+    "name": "Nat.le_trans",
+    "signature": "Nat.le_trans {n m k : Nat} : n ≤ m → m ≤ k → n ≤ k"
+  },
+  {
+    "name": "Nat.lt_irrefl",
+    "signature": "Nat.lt_irrefl (n : Nat) : ¬n < n"
+  },
+  {
+    "name": "Nat.lt_of_le_of_lt",
+    "signature": "Nat.lt_of_le_of_lt {n m k : Nat} (h₁ : n ≤ m) (h₂ : m < k) : n < k"
+  },
+  {
+    "name": "Nat.lt_of_le_of_ne",
+    "signature": "Nat.lt_of_le_of_ne {n m : Nat} (h₁ : n ≤ m) (h₂ : ¬n = m) : n < m"
+  },
+  {
+    "name": "Nat.lt_of_lt_of_le",
+    "signature": "Nat.lt_of_lt_of_le {n m k : Nat} : n < m → m ≤ k → n < k"
+  },
+  {
+    "name": "Nat.lt_of_mul_lt_mul_left",
+    "signature": "Nat.lt_of_mul_lt_mul_left {a b c : Nat} (h : a * b < a * c) : b < c"
+  },
+  {
+    "name": "Nat.lt_of_not_ge",
+    "signature": "Nat.lt_of_not_ge {a b : Nat} : ¬b ≥ a → b < a"
+  },
+  {
+    "name": "Nat.lt_of_not_le",
+    "signature": "Nat.lt_of_not_le {a b : Nat} (h : ¬a ≤ b) : b < a"
+  },
+  {
+    "name": "Nat.lt_or_ge",
+    "signature": "Nat.lt_or_ge (n m : Nat) : n < m ∨ n ≥ m"
+  },
+  {
+    "name": "Nat.lt_succ_self",
+    "signature": "Nat.lt_succ_self (n : Nat) : n < n.succ"
+  },
+  {
+    "name": "Nat.lt_trans",
+    "signature": "Nat.lt_trans {n m k : Nat} (h₁ : n < m) : m < k → n < k"
+  },
+  {
+    "name": "Nat.min",
+    "signature": "Nat.min (n m : Nat) : Nat"
+  },
+  {
+    "name": "Nat.min_eq_left",
+    "signature": "Nat.min_eq_left {a b : Nat} (h : a ≤ b) : min a b = a"
+  },
+  {
+    "name": "Nat.min_eq_right",
+    "signature": "Nat.min_eq_right {a b : Nat} (h : b ≤ a) : min a b = b"
+  },
+  {
+    "name": "Nat.mod_add_div",
+    "signature": "Nat.mod_add_div (m k : Nat) : m % k + k * (m / k) = m"
+  },
+  {
+    "name": "Nat.mod_add_mod",
+    "signature": "Nat.mod_add_mod (m n k : Nat) : (m % n + k) % n = (m + k) % n"
+  },
+  {
+    "name": "Nat.mod_eq_of_lt",
+    "signature": "Nat.mod_eq_of_lt {a b : Nat} (h : a < b) : a % b = a"
+  },
+  {
+    "name": "Nat.mod_eq_sub_mod",
+    "signature": "Nat.mod_eq_sub_mod {a b : Nat} (h : a ≥ b) : a % b = (a - b) % b"
+  },
+  {
+    "name": "Nat.mod_eq_zero_of_dvd",
+    "signature": "Nat.mod_eq_zero_of_dvd {m n : Nat} (H : m ∣ n) : n % m = 0"
+  },
+  {
+    "name": "Nat.mod_lt",
+    "signature": "Nat.mod_lt (x : Nat) {y : Nat} (hy : 0 < y) : x % y < y"
+  },
+  {
+    "name": "Nat.mod_mod",
+    "signature": "Nat.mod_mod (a n : Nat) : a % n % n = a % n"
+  },
+  {
+    "name": "Nat.mod_mul_left_mod",
+    "signature": "Nat.mod_mul_left_mod (a b c : Nat) : a % (b * c) % c = a % c"
+  },
+  {
+    "name": "Nat.mod_mul_right_mod",
+    "signature": "Nat.mod_mul_right_mod (a b c : Nat) : a % (b * c) % b = a % b"
+  },
+  {
+    "name": "Nat.mul_add",
+    "signature": "Nat.mul_add (n m k : Nat) : n * (m + k) = n * m + n * k"
+  },
+  {
+    "name": "Nat.mul_add_div",
+    "signature": "Nat.mul_add_div {m : Nat} (m_pos : m > 0) (x y : Nat) : (m * x + y) / m = x + y / m"
+  },
+  {
+    "name": "Nat.mul_assoc",
+    "signature": "Nat.mul_assoc (n m k : Nat) : n * m * k = n * (m * k)"
+  },
+  {
+    "name": "Nat.mul_comm",
+    "signature": "Nat.mul_comm (n m : Nat) : n * m = m * n"
+  },
+  {
+    "name": "Nat.mul_div_cancel",
+    "signature": "Nat.mul_div_cancel (m : Nat) {n : Nat} (H : 0 < n) : m * n / n = m"
+  },
+  {
+    "name": "Nat.mul_dvd_mul",
+    "signature": "Nat.mul_dvd_mul {a b c d : Nat} : a ∣ b → c ∣ d → a * c ∣ b * d"
+  },
+  {
+    "name": "Nat.mul_eq_zero",
+    "signature": "Nat.mul_eq_zero {m n : Nat} : n * m = 0 ↔ n = 0 ∨ m = 0"
+  },
+  {
+    "name": "Nat.mul_le_mul",
+    "signature": "Nat.mul_le_mul {n₁ m₁ n₂ m₂ : Nat} (h₁ : n₁ ≤ n₂) (h₂ : m₁ ≤ m₂) : n₁ * m₁ ≤ n₂ * m₂"
+  },
+  {
+    "name": "Nat.mul_le_mul_left",
+    "signature": "Nat.mul_le_mul_left {n m : Nat} (k : Nat) (h : n ≤ m) : k * n ≤ k * m"
+  },
+  {
+    "name": "Nat.mul_le_mul_right",
+    "signature": "Nat.mul_le_mul_right {n m : Nat} (k : Nat) (h : n ≤ m) : n * k ≤ m * k"
+  },
+  {
+    "name": "Nat.mul_left_cancel",
+    "signature": "Nat.mul_left_cancel {n m k : Nat} (np : 0 < n) (h : n * m = n * k) : m = k"
+  },
+  {
+    "name": "Nat.mul_left_comm",
+    "signature": "Nat.mul_left_comm (n m k : Nat) : n * (m * k) = m * (n * k)"
+  },
+  {
+    "name": "Nat.mul_lt_mul_of_pos_left",
+    "signature": "Nat.mul_lt_mul_of_pos_left {n m k : Nat} (h : n < m) (hk : k > 0) : k * n < k * m"
+  },
+  {
+    "name": "Nat.mul_lt_mul_of_pos_right",
+    "signature": "Nat.mul_lt_mul_of_pos_right {n m k : Nat} (h : n < m) (hk : k > 0) : n * k < m * k"
+  },
+  {
+    "name": "Nat.mul_mod",
+    "signature": "Nat.mul_mod (a b n : Nat) : a * b % n = a % n * (b % n) % n"
+  },
+  {
+    "name": "Nat.mul_ne_zero",
+    "signature": "Nat.mul_ne_zero {n m : Nat} : n ≠ 0 → m ≠ 0 → n * m ≠ 0"
+  },
+  {
+    "name": "Nat.mul_ne_zero_iff",
+    "signature": "Nat.mul_ne_zero_iff {n m : Nat} : n * m ≠ 0 ↔ n ≠ 0 ∧ m ≠ 0"
+  },
+  {
+    "name": "Nat.mul_one",
+    "signature": "Nat.mul_one (n : Nat) : n * 1 = n"
+  },
+  {
+    "name": "Nat.mul_pos",
+    "signature": "Nat.mul_pos {n m : Nat} (hn : 0 < n) (hm : 0 < m) : 0 < n * m"
+  },
+  {
+    "name": "Nat.mul_right_cancel",
+    "signature": "Nat.mul_right_cancel {n m k : Nat} (mp : 0 < m) (h : n * m = k * m) : n = k"
+  },
+  {
+    "name": "Nat.mul_right_comm",
+    "signature": "Nat.mul_right_comm (n m k : Nat) : n * m * k = n * k * m"
+  },
+  {
+    "name": "Nat.mul_sub",
+    "signature": "Nat.mul_sub (n m k : Nat) : n * (m - k) = n * m - n * k"
+  },
+  {
+    "name": "Nat.mul_succ",
+    "signature": "Nat.mul_succ (n m : Nat) : n * m.succ = n * m + n"
+  },
+  {
+    "name": "Nat.mul_two",
+    "signature": "Nat.mul_two (n : Nat) : n * 2 = n + n"
+  },
+  {
+    "name": "Nat.mul_zero",
+    "signature": "Nat.mul_zero (n : Nat) : n * 0 = 0"
+  },
+  {
+    "name": "Nat.not_le",
+    "signature": "Nat.not_le {a b : Nat} : ¬a ≤ b ↔ b < a"
+  },
+  {
+    "name": "Nat.not_lt",
+    "signature": "Nat.not_lt {a b : Nat} : ¬a < b ↔ b ≤ a"
+  },
+  {
+    "name": "Nat.one_mul",
+    "signature": "Nat.one_mul (n : Nat) : 1 * n = n"
+  },
+  {
+    "name": "Nat.or_assoc",
+    "signature": "Nat.or_assoc (x y z : Nat) : x ||| y ||| z = x ||| (y ||| z)"
+  },
+  {
+    "name": "Nat.or_comm",
+    "signature": "Nat.or_comm (x y : Nat) : x ||| y = y ||| x"
+  },
+  {
+    "name": "Nat.pow_add",
+    "signature": "Nat.pow_add (a m n : Nat) : a ^ (m + n) = a ^ m * a ^ n"
+  },
+  {
+    "name": "Nat.pow_le_pow_right",
+    "signature": "Nat.pow_le_pow_right {n : Nat} (hx : n > 0) {i j : Nat} : i ≤ j → n ^ i ≤ n ^ j"
+  },
+  {
+    "name": "Nat.pow_lt_pow_right",
+    "signature": "Nat.pow_lt_pow_right {a m n : Nat} (ha : 1 < a) (h : m < n) : a ^ m < a ^ n"
+  },
+  {
+    "name": "Nat.pow_mul",
+    "signature": "Nat.pow_mul (a m n : Nat) : a ^ (m * n) = (a ^ m) ^ n"
+  },
+  {
+    "name": "Nat.pow_one",
+    "signature": "Nat.pow_one (a : Nat) : a ^ 1 = a"
+  },
+  {
+    "name": "Nat.pow_pos",
+    "signature": "Nat.pow_pos {a n : Nat} (h : 0 < a) : 0 < a ^ n"
+  },
+  {
+    "name": "Nat.pow_succ",
+    "signature": "Nat.pow_succ (n m : Nat) : n ^ m.succ = n ^ m * n"
+  },
+  {
+    "name": "Nat.pow_two",
+    "signature": "Nat.pow_two (a : Nat) : a ^ 2 = a * a"
+  },
+  {
+    "name": "Nat.pow_zero",
+    "signature": "Nat.pow_zero (n : Nat) : n ^ 0 = 1"
+  },
+  {
+    "name": "Nat.pred",
+    "signature": "Nat.pred : Nat → Nat"
+  },
+  {
+    "name": "Nat.rec",
+    "signature": "Nat.rec.{u} {motive : Nat → Sort u} (zero : motive Nat.zero) (succ : (n : Nat) → motive n → motive n.succ) (t : Nat) :\n  motive t"
+  },
+  {
+    "name": "Nat.recOn",
+    "signature": "Nat.recOn.{u} {motive : Nat → Sort u} (t : Nat) (zero : motive Nat.zero) (succ : (n : Nat) → motive n → motive n.succ) :\n  motive t"
+  },
+  {
+    "name": "Nat.strongRecOn",
+    "signature": "Nat.strongRecOn.{u} {motive : Nat → Sort u} (n : Nat) (ind : (n : Nat) → ((m : Nat) → m < n → motive m) → motive n) :\n  motive n"
+  },
+  {
+    "name": "Nat.sub",
+    "signature": "Nat.sub : Nat → Nat → Nat"
+  },
+  {
+    "name": "Nat.sub_add_cancel",
+    "signature": "Nat.sub_add_cancel {n m : Nat} (h : m ≤ n) : n - m + m = n"
+  },
+  {
+    "name": "Nat.sub_add_eq",
+    "signature": "Nat.sub_add_eq (a b c : Nat) : a - (b + c) = a - b - c"
+  },
+  {
+    "name": "Nat.sub_eq_zero_of_le",
+    "signature": "Nat.sub_eq_zero_of_le {n m : Nat} (h : n ≤ m) : n - m = 0"
+  },
+  {
+    "name": "Nat.sub_mul",
+    "signature": "Nat.sub_mul (n m k : Nat) : (n - m) * k = n * k - m * k"
+  },
+  {
+    "name": "Nat.sub_self",
+    "signature": "Nat.sub_self (n : Nat) : n - n = 0"
+  },
+  {
+    "name": "Nat.sub_sub",
+    "signature": "Nat.sub_sub (n m k : Nat) : n - m - k = n - (m + k)"
+  },
+  {
+    "name": "Nat.sub_zero",
+    "signature": "Nat.sub_zero (n : Nat) : n - 0 = n"
+  },
+  {
+    "name": "Nat.succ",
+    "signature": "Nat.succ (n : Nat) : Nat"
+  },
+  {
+    "name": "Nat.succ_add",
+    "signature": "Nat.succ_add (n m : Nat) : n.succ + m = (n + m).succ"
+  },
+  {
+    "name": "Nat.succ_eq_add_one",
+    "signature": "Nat.succ_eq_add_one (n : Nat) : n.succ = n + 1"
+  },
+  {
+    "name": "Nat.succ_le_iff",
+    "signature": "Nat.succ_le_iff {m n : Nat} : m.succ ≤ n ↔ m < n"
+  },
+  {
+    "name": "Nat.succ_le_succ",
+    "signature": "Nat.succ_le_succ {n m : Nat} : n ≤ m → n.succ ≤ m.succ"
+  },
+  {
+    "name": "Nat.succ_lt_succ",
+    "signature": "Nat.succ_lt_succ {n m : Nat} : n < m → n.succ < m.succ"
+  },
+  {
+    "name": "Nat.succ_mul",
+    "signature": "Nat.succ_mul (n m : Nat) : n.succ * m = n * m + m"
+  },
+  {
+    "name": "Nat.succ_ne_zero",
+    "signature": "Nat.succ_ne_zero (n : Nat) : n.succ ≠ 0"
+  },
+  {
+    "name": "Nat.succ_pos",
+    "signature": "Nat.succ_pos (n : Nat) : 0 < n.succ"
+  },
+  {
+    "name": "Nat.succ_sub_one",
+    "signature": "Nat.succ_sub_one (n : Nat) : n.succ - 1 = n"
+  },
+  {
+    "name": "Nat.zero",
+    "signature": "Nat.zero : Nat"
+  },
+  {
+    "name": "Nat.zero_add",
+    "signature": "Nat.zero_add (n : Nat) : 0 + n = n"
+  },
+  {
+    "name": "Nat.zero_le",
+    "signature": "Nat.zero_le (n : Nat) : 0 ≤ n"
+  },
+  {
+    "name": "Nat.zero_lt_succ",
+    "signature": "Nat.zero_lt_succ (n : Nat) : 0 < n.succ"
+  },
+  {
+    "name": "Nat.zero_mul",
+    "signature": "Nat.zero_mul (n : Nat) : 0 * n = 0"
+  },
+  {
+    "name": "Nat.zero_ne_one",
+    "signature": "Nat.zero_ne_one : 0 ≠ 1"
+  },
+  {
+    "name": "Option.casesOn",
+    "signature": "Option.casesOn.{u_1, u} {α : Type u} {motive : Option α → Sort u_1} (t : Option α) (none : motive none)\n  (some : (val : α) → motive (some val)) : motive t"
+  },
+  {
+    "name": "Option.choice",
+    "signature": "Option.choice.{u_1} (α : Type u_1) : Option α"
+  },
+  {
+    "name": "Option.map",
+    "signature": "Option.map.{u_1, u_2} {α : Type u_1} {β : Type u_2} (f : α → β) : Option α → Option β"
+  },
+  {
+    "name": "Option.map_id",
+    "signature": "Option.map_id.{u_1} {α : Type u_1} : Option.map id = id"
+  },
+  {
+    "name": "Option.map_map",
+    "signature": "Option.map_map.{u_1, u_2, u_3} {β : Type u_1} {γ : Type u_2} {α : Type u_3} (h : β → γ) (g : α → β) (x : Option α) :\n  Option.map h (Option.map g x) = Option.map (h ∘ g) x"
+  },
+  {
+    "name": "Option.max",
+    "signature": "Option.max.{u_1} {α : Type u_1} [Max α] : Option α → Option α → Option α"
+  },
+  {
+    "name": "Option.max_eq_left",
+    "signature": "Option.max_eq_left.{u_1} {α : Type u_1} [LE α] [Max α] (max_eq_left : ∀ (x y : α), x ≤ y → max x y = y) {a b : Option α}\n  (h : a ≤ b) : max a b = b"
+  },
+  {
+    "name": "Option.max_eq_right",
+    "signature": "Option.max_eq_right.{u_1} {α : Type u_1} [LE α] [Max α] (max_eq_right : ∀ (x y : α), y ≤ x → max x y = x)\n  {a b : Option α} (h : b ≤ a) : max a b = a"
+  },
+  {
+    "name": "Option.max_le",
+    "signature": "Option.max_le.{u_1} {α : Type u_1} [LE α] [Max α] (max_le : ∀ (x y z : α), max x y ≤ z ↔ x ≤ z ∧ y ≤ z)\n  {a b c : Option α} : max a b ≤ c ↔ a ≤ c ∧ b ≤ c"
+  },
+  {
+    "name": "Option.min",
+    "signature": "Option.min.{u_1} {α : Type u_1} [Min α] : Option α → Option α → Option α"
+  },
+  {
+    "name": "Option.min_eq_left",
+    "signature": "Option.min_eq_left.{u_1} {α : Type u_1} [LE α] [Min α] (min_eq_left : ∀ (x y : α), x ≤ y → min x y = x) {a b : Option α}\n  (h : a ≤ b) : min a b = a"
+  },
+  {
+    "name": "Option.min_eq_right",
+    "signature": "Option.min_eq_right.{u_1} {α : Type u_1} [LE α] [Min α] (min_eq_right : ∀ (x y : α), y ≤ x → min x y = y)\n  {a b : Option α} (h : b ≤ a) : min a b = b"
+  },
+  {
+    "name": "Or.inl",
+    "signature": "Or.inl {a b : Prop} (h : a) : a ∨ b"
+  },
+  {
+    "name": "Or.inr",
+    "signature": "Or.inr {a b : Prop} (h : b) : a ∨ b"
+  },
+  {
+    "name": "Or.rec",
+    "signature": "Or.rec {a b : Prop} {motive : a ∨ b → Prop} (inl : ∀ (h : a), motive ⋯) (inr : ∀ (h : b), motive ⋯) (t : a ∨ b) :\n  motive t"
+  },
+  {
+    "name": "Or.recOn",
+    "signature": "Or.recOn {a b : Prop} {motive : a ∨ b → Prop} (t : a ∨ b) (inl : ∀ (h : a), motive ⋯) (inr : ∀ (h : b), motive ⋯) :\n  motive t"
+  },
+  {
+    "name": "Or.resolve_left",
+    "signature": "Or.resolve_left {a b : Prop} (h : a ∨ b) (na : ¬a) : b"
+  },
+  {
+    "name": "Or.resolve_right",
+    "signature": "Or.resolve_right {a b : Prop} (h : a ∨ b) (nb : ¬b) : a"
+  },
+  {
+    "name": "Or.symm",
+    "signature": "Or.symm {a b : Prop} : a ∨ b → b ∨ a"
+  }
+]

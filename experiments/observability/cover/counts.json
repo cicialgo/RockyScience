@@ -1,0 +1,16 @@
+{
+  "distribution": {
+    "other calibrated meets": 660,
+    "other calibrated misses": 6020,
+    "other deficient misses": 880,
+    "spread calibrated meets": 13799,
+    "spread calibrated misses": 95949,
+    "spread deficient misses": 11212
+  },
+  "full_rank": 116428,
+  "includes_excess_frame": 120960,
+  "meets_uncertainty_threshold": 14459,
+  "per_subspace": 952,
+  "sets": 393812684240976,
+  "single_cover": 128520
+}

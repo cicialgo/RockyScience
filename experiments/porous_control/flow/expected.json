@@ -1,0 +1,48 @@
+{
+  "analytic_lower_bound": 0.0008129888506866466,
+  "independent": {
+    "da_count": 576,
+    "da_max": 1.1102230246251565e-16,
+    "dp_count": 576,
+    "dp_max": 1.1102230246251565e-16,
+    "state_max": 2.220446049250313e-16
+  },
+  "max_drag_error": 5.0969147347146304e-08,
+  "media": 64,
+  "orders": {
+    "0": {
+      "maximum_drive": 2.083188307071558,
+      "media": 64,
+      "min_peak_x2": 0.0,
+      "minimum_drive": 0.8602920064818639,
+      "tracking": 0,
+      "worst_velocity": 0.37232297280150195
+    },
+    "1": {
+      "maximum_drive": 3.0489889377038923,
+      "media": 64,
+      "min_peak_x2": 0.0,
+      "minimum_drive": 0.27102115987648845,
+      "tracking": 0,
+      "worst_velocity": 0.02669930863240111
+    },
+    "2": {
+      "maximum_drive": 3.1434050859235287,
+      "media": 64,
+      "min_peak_x2": 0.013226097206348259,
+      "minimum_drive": 0.33465977568632593,
+      "tracking": 64,
+      "worst_velocity": 0.00014763588592658916
+    },
+    "3": {
+      "maximum_drive": 3.143509675688618,
+      "media": 64,
+      "min_peak_x2": 0.013226097206348259,
+      "minimum_drive": 0.33474391274612875,
+      "tracking": 64,
+      "worst_velocity": 7.139799952038395e-06
+    }
+  },
+  "settings_per_medium": 81,
+  "tests": 20736
+}

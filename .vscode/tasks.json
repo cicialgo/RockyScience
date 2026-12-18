@@ -1,0 +1,18 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "RockyScience public terminal",
+      "type": "process",
+      "command": "/usr/bin/env",
+      "args": [
+        "-i", "PATH=/usr/local/bin:/usr/bin:/bin", "CODESPACES=${env:CODESPACES}",
+        "python3", "-ISB", "deploy/demo.py", "--codespaces"
+      ],
+      "options": { "cwd": "${workspaceFolder}" },
+      "runOptions": { "runOn": "folderOpen", "instanceLimit": 1 },
+      "presentation": { "reveal": "always", "focus": true, "panel": "dedicated" },
+      "problemMatcher": []
+    }
+  ]
+}

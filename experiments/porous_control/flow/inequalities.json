@@ -1,0 +1,22 @@
+[
+  {
+    "min_max_pure_quadratic": "1022679/1257925000",
+    "tolerance": "3/20000",
+    "diffusion_margin": "57573/50000",
+    "lower_fraction": "72657/781250",
+    "upper_fraction": "452853/19531250",
+    "lower": 0.09300096,
+    "upper": 0.0231860736,
+    "gap": 0.0698148864
+  },
+  {
+    "min_max_pure_quadratic": "634347/62912750000",
+    "tolerance": "59/100000",
+    "diffusion_margin": "287469/250000",
+    "lower_fraction": "359721/3906250",
+    "upper_fraction": "44542227/488281250",
+    "lower": 0.092088576,
+    "upper": 0.091222480896,
+    "gap": 0.000866095104
+  }
+]

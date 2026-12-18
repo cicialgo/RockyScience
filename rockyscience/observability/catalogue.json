@@ -1,0 +1,95 @@
+{
+  "PA03": {
+    "budget": 6,
+    "help": "simulate(xx,yy,d,deriv=False) predicts the eight drift-free phase times for hypothetical 16-entry stiffness arrays in [3,5] and scan ID d. It returns a dict with 'times' and, if deriv=True, 'jac' (8 by 32, xx then yy). preview(queries) accepts a list of zero to six distinct scan request dicts. Its public surrogate is the uniform plate xx=4, yy=3.7. After removing the two clock directions in each fan, rank and nullity refer to the 32 stiffness columns. min_pivot is the smallest retained diagonal of pivoted Cholesky of the projected information, using a squared cutoff max(1e-18,1e-12 times largest original diagonal). peak_gain is the largest local stiffness standard error per unit raw timing noise, or null if rank deficient. These nominal diagnostics do not certify the actual plate. Neither function spends a scan.",
+    "sample": {
+      "scan": 0
+    }
+  },
+  "PC03": {
+    "budget": 10,
+    "help": "simulate(r,eta,d) takes 63 moments, three detector visibilities and a frame index. Its dictionary contains the seven 'labels' and the corresponding 'readings' for that hypothetical system. preview(queries) reports the number of distinct measured Pauli terms, the log-response Jacobian rank, and the 3 by 3 log-visibility information matrix after removing state nuisance directions at unit log noise. Rows and columns follow detector order. No sample input is used.",
+    "sample": {
+      "frame": 0
+    }
+  },
+  "PD05": {
+    "budget": 3,
+    "help": "simulate(masses,time,drift=0,shift=0) follows four hypothetical particles under the given dynamics. Supply four integer masses in 1..8, integer time in 0..120 and integer drift in -10..10. The shift in [-100,100) may be an integer or a [numerator,positive denominator] pair of at most 2048 bits each. All rational output entries are such pairs. Fields x,v are four terminal positions and velocities. Field dx gives position derivatives with respect to initial shift. Field cell is the half-open shift interval [left,right) for the current ordered event sequence within [-100,100), using the right limit at ties. Velocities are constant and positions affine there. counts gives event counts from left wall to right wall. preview(queries) reports occupied bins, largest bin size and unresolved pairs over the public mass menu for a fixed list of up to three chronological requests.",
+    "sample": {
+      "end": 0,
+      "time": 10
+    }
+  },
+  "PE04": {
+    "budget": 6,
+    "help": "simulate(t,a,b) returns a 12 by 16 real matrix, initial pore first, of transition probabilities for any t in [0,6] and drives a,b in [-1.5,1.5]. preview(queries) takes up to six distinct scan request objects. It reports the row count, different detector sites and numerical rank/nullity of the noiseless linear observation map in x_0..x_10 and the offset, with x_11 fixed by total mass. The partial-pivot elimination cutoff is 1e-10. pivot_ratio compares smallest to largest retained pivot. For an invertible map, mass_gain is the largest absolute row sum of the inverse mapping to all twelve launch fractions, ignoring inequality constraints. It is null otherwise. Neither function takes observations or spends scans.",
+    "sample": {
+      "scan": 0
+    }
+  },
+  "PF04": {
+    "budget": 5,
+    "help": "simulate(j,b,d) returns the integer Bernoulli numerator for a hypothetical clock with frequency index j, drive index b and pulse d. preview(queries) returns the number of distinct probability profiles on a fixed panel and the largest affinity of two different-frequency product distributions (sum of square roots of paired outcome probability products). It does not use the specimen or its readings.",
+    "sample": {
+      "pulse": 0
+    }
+  },
+  "PI03": {
+    "budget": 6,
+    "help": "simulate(x,query,deriv=False,stride=1) returns a dict with values (20 real visibility components) and, if deriv=True, jac (20 by 65 real sensitivities in model order). Supply x entries in [-12,12], a query with real band and turn in [-5,5] and [-6,6] respectively, and stride 1 or 2. preview(queries) accepts a list of zero to six distinct calibration requests from either field. It gives numerical Jacobian rank (absolute pivot tolerance 1e-9) and nullity at a fixed illustrative instrument, plus the GCD of sky X band separations (zero for fewer than two distinct bands). The surrogate has zero station errors and nominal directions. For source j its other six parameters are [-.1*j,-.75+.18*j,.06-.04*j,.14+.03*j,.7*j-.9,.32*j-.5]. Both tools use only your supplied inputs and public physics.",
+    "sample": {
+      "band": -4,
+      "field": "cal",
+      "mode": "P",
+      "turn": 0
+    }
+  },
+  "PI04": {
+    "budget": 6,
+    "help": "simulate(rate,orbit,band,centers,impact,spots=None) computes a hypothetical light curve. Supply rotation index 0..2, orbit in [-100,100], wavelength in [400,900], a list of 1..32 horizontal positions in [-3,3] or None for clear, and impact in [-2,2]. Its 'rows' give [constant,24 coefficients] per position for the flux as a function of spot fractions, without background offsets. Passing 24 spot fractions in [0,1] also returns 'flux'. preview(queries) accepts up to six distinct observing requests. It reports numerical ranks of the three calibration responses including the two background columns at absolute pivot tolerance 1e-9, without using any brightness data.",
+    "sample": {
+      "band": 490,
+      "orbit": 0
+    }
+  },
+  "PI05": {
+    "budget": 6,
+    "help": "simulate(g,c,w,drives=None,derivative=False,heat=()) solves the sheet for hypothetical fields. Use two lists of 36 entries in [0.001,10], frequency in [0.01,50] and a list of distinct port indices (default all). The dictionary's response[r][j] is a complex voltage at port j for unit injection at drives[r]. With derivative=True, gradient[r][k][j] is its complex derivative with respect to g[k] at fixed c. With heat a list of patch indices, heat[k] is a real symmetric matrix in drive-list order whose quadratic form gives patch k dissipation for real drives. preview reports nominal real sensitivity rank at g=1, c=0.35 by column-order elimination with row pivoting at 1e-10 and the smallest accepted pivot. This is a local diagnostic only. In the terminal complex scalars use [real,imaginary]. Heat matrices use string patch IDs. For long gradients request one drive at a time.",
+    "sample": {
+      "port": 0,
+      "w": 0.4
+    }
+  },
+  "PL03": {
+    "budget": 6,
+    "help": "simulate(x,heat,field,omega,deriv=False) takes the 47-vector x, four heat controls and field (all entries in [-1,1]) and frequency in [-5,5]. Returns 'G' (12 by 12 complex entries), 'density' (12 real values -Im G_pp) and, when requested, 'jac' (12 by 47 real derivative of density with respect to x). preview(queries) takes a list of zero to six distinct request dicts. At x=0 it reports the number of spectral rows, numerical rank and nullity of their stacked density Jacobian, and last/first retained pivot norm ratio (null if empty). Pivots use largest remaining row residual norm, reorthogonalization, and relative cutoff 1e-9. These are nominal local diagnostics, not certificates of uniqueness or accuracy. Neither function uses observations or consumes an exposure.",
+    "sample": {
+      "bus": 0,
+      "field": 1,
+      "port": 0
+    }
+  },
+  "PQ05": {
+    "budget": 6,
+    "help": "simulate(J,delta,phi,bias,T,h,q,omega,gamma=.15) computes the spin ring observables defined in the question. Supply equal length lists J and bias for N=3..6 sites, |J_i|, |bias_i|, |delta| and |h| <=4, |phi|<=12, T in [.01,10], integer q from 0 to N-1, omega a list of up to 64 frequencies in [-20,20] (can be empty), gamma in [.001,5]. N replaces 5 in the model. The result has 'spectrum' (list of unquantized intensities in omega order), 'free', 'entropy', 'heat', 'current', 'curvature' at the supplied parameters. It does not solve for a final temperature. preview(queries) reports the number of distinct ideal code strings and the minimum pairwise Hamming distance for the 32 public models at up to six distinct settings.",
+    "sample": {
+      "band": 0,
+      "q": 0
+    }
+  },
+  "PR04": {
+    "budget": 7,
+    "help": "simulate(x,coeffs,center=0.23,width=0.38) takes a hypothetical x in [-1,1], 1 to 13 Chebyshev coefficients of magnitude <=50, center in [-1,1] and width in [0.01,2]. It returns moments T_0..T_12 at x, the point signal width^2/D, and numerical minimum and maximum (each as [value,location]) over [-1,1] of D*sum(coeffs[k]*T_k)-width^2, D=(x-center)^2+width^2. Numerical extrema are not formal proofs. preview(queries) reports the target filter's unmeasured cosine-series coefficients from lag 1 to 12 with zero for selected lags.",
+    "sample": {
+      "lag": 3
+    }
+  },
+  "PW05": {
+    "budget": 5,
+    "help": "simulate(order,w,p,q) takes a permutation of 0..4, a wavelength in [400,900] nm and two port indices in 0..5. Returns floating band-averaged 'power' (analyzed), 'reflection' (total) and 'stokes' (transmitted, before analyzer), all without gain. preview(queries) evaluates up to five channels for a hypothetical survey over all orders under the stable gain model. It returns 'ambiguous_signatures' (number of distinct possible code tuples shared by multiple orders) and 'peak_multiplicity' (maximum number of orders sharing a code tuple).",
+    "sample": {
+      "channel": 3
+    }
+  }
+}

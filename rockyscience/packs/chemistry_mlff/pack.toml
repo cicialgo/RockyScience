@@ -1,0 +1,6 @@
+[pack]
+name = "chemistry_mlff"
+domain = "mlff"
+title = "Atomistic & ML Force-Field Simulation (Gupta/EAM, I-Optimal Design & NVE Audit)"
+description = "Compiled C99 16-atom Gupta/EAM potential, finite-difference modes, greedy D- and I-optimal design, force fitting, velocity Verlet energy checks, neutral QEq and 2D Langer rates."
+entrypoint = "instrument.py:ChemistryInstrumentAdapter"

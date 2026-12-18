@@ -1,0 +1,36 @@
+{
+  "covers_per_repeated_frame": 952,
+  "combined": {
+    "covers": 128520,
+    "gain_rank": [
+      8,
+      498,
+      11586,
+      116428
+    ],
+    "precision_met": 14459,
+    "on_boundary": 48
+  },
+  "repeated_frame_absent": {
+    "covers": 7560,
+    "gain_rank": [
+      1,
+      37,
+      842,
+      6680
+    ],
+    "precision_met": 660,
+    "on_boundary": 3
+  },
+  "repeated_frame_present": {
+    "covers": 120960,
+    "gain_rank": [
+      7,
+      461,
+      10744,
+      109748
+    ],
+    "precision_met": 13799,
+    "on_boundary": 45
+  }
+}

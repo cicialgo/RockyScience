@@ -1,0 +1,17 @@
+{
+  "prime": 99961,
+  "square_root_minus_one": 37804,
+  "sixth_root": 15337,
+  "four_corners_and_two_more": [
+    99,
+    99,
+    101,
+    101,
+    101,
+    101,
+    101,
+    101,
+    101,
+    101
+  ]
+}

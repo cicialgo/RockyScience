@@ -1,0 +1,54 @@
+{
+  "cases": [
+    {
+      "error_radius": 0.0015,
+      "nominal_costs": [
+        0.5037189284,
+        0.4973175869,
+        0.4990607626
+      ],
+      "point_valve": 1,
+      "robust_margin_lower_bound": 0.002976953,
+      "robust_valve": 2,
+      "transfer_endpoints": [
+        -0.0103243504,
+        0.0103243177
+      ],
+      "worst_costs": [
+        0.5102961017,
+        0.5029520198,
+        0.499975065
+      ]
+    },
+    {
+      "error_radius": 0.00025,
+      "nominal_costs": [
+        0.5037189284,
+        0.4973175869,
+        0.4990607626
+      ],
+      "point_valve": 1,
+      "robust_margin_lower_bound": 0.000956492,
+      "robust_valve": 1,
+      "transfer_endpoints": [
+        -0.0017207387,
+        0.001720706
+      ],
+      "worst_costs": [
+        0.5048151326,
+        0.4982566517,
+        0.4992131451
+      ]
+    }
+  ],
+  "kernel_sha256": "cb56b0719c69241527e1b2028719a96f93fd27c09c320457998cf369cb9b714a",
+  "reading": 0.04318866,
+  "scope": "Constructed single-sensor example",
+  "sensor_sensitivity": 0.1452878215,
+  "transfer_sensitivity": [
+    -0.6370544435,
+    0.545743851,
+    0.0885581441
+  ],
+  "transition_entry_error_bound": 1e-10
+}

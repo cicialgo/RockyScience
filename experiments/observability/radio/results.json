@@ -1,0 +1,32 @@
+{
+  "exact_count": {
+    "all_six_sets": 131513824548,
+    "minimum_band_coverage_only": 20101224384,
+    "necessary_type_A": 4897760256,
+    "necessary_type_B": 4353564672,
+    "rank_candidates": 9251324928,
+    "rank_candidate_fraction": 0.07034488548862364,
+    "by_spacing": {
+      "1": 2055849984,
+      "2": 1798868736,
+      "3": 1541887488,
+      "4": 1284906240,
+      "5": 1027924992,
+      "6": 770943744,
+      "7": 513962496,
+      "8": 256981248
+    },
+    "spacing_at_least_three": 5396606208,
+    "robust_to_this_alias": 2055849984,
+    "robust_fraction": 0.015632196775249695
+  },
+  "synthetic_example": {
+    "local_rank_numerical": 65,
+    "distinct_rotation_vectors": 16,
+    "max_visibility_discrepancy": 3.554447978966673e-16,
+    "max_jacobian_discrepancy": 2.220446049250313e-15,
+    "max_derivative_check_error": 7.903899756911414e-12,
+    "min_one_source_midpoint_difference": 0.2655163050976242,
+    "universal_one_source_midpoint_lower_bound": 0.0699393452841999
+  }
+}

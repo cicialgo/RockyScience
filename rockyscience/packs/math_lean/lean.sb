@@ -1,0 +1,17 @@
+(version 1)
+(deny default)
+(import "dyld-support.sb")
+
+; No network, process-fork or file writes. The only executable is the fixed compiler.
+(allow process-exec (literal "@TOOLCHAIN@/bin/lean"))
+(allow file-read* file-test-existence file-map-executable
+    (subpath "/System/Library")
+    (subpath "/usr/lib")
+    (literal "@TOOLCHAIN@/bin/lean")
+    (subpath "@TOOLCHAIN@/lib/lean"))
+(allow file-read-metadata file-test-existence
+    (path-ancestors "@TOOLCHAIN@/bin/lean")
+    (path-ancestors "@TOOLCHAIN@/lib/lean"))
+(allow sysctl-read)
+(allow file-read* file-test-existence (literal "/dev/urandom") (literal "/dev/random"))
+(allow file-read-data (literal "/dev/null"))

@@ -1,0 +1,56 @@
+{
+  "questions": [
+    {
+      "query": "What was the unit of random assignment in the library trial?",
+      "margin": 4
+    },
+    {
+      "query": "How long after enrollment did the trial measure reading time?",
+      "margin": 4
+    }
+  ],
+  "papers": [
+    {
+      "id": "TRIAL",
+      "reference": "School library access trial (synthetic protocol)",
+      "passages": {
+        "A1": {
+          "locator": "Section 1, assignment",
+          "text": "The trial randomly assigned whole schools to early or delayed library access.",
+          "scores": [9, 1]
+        },
+        "A2": {
+          "locator": "Section 2, follow-up",
+          "text": "The trial measured weekly reading time twelve weeks after enrollment.",
+          "scores": [1, 9]
+        },
+        "A3": {
+          "locator": "Appendix, materials",
+          "text": "Every school received the same printed reading log.",
+          "scores": [0, 2]
+        }
+      }
+    },
+    {
+      "id": "SURVEY",
+      "reference": "Library use survey (synthetic field notes)",
+      "passages": {
+        "B1": {
+          "locator": "Section 1, recruitment",
+          "text": "The survey sampled schools by district. It did not assign library access.",
+          "scores": [7, 2]
+        },
+        "B2": {
+          "locator": "Section 2, schedule",
+          "text": "Survey respondents reported reading time at the end of the school year.",
+          "scores": [2, 6]
+        },
+        "B3": {
+          "locator": "Appendix, design",
+          "text": "A second language edition used a larger typeface.",
+          "scores": [0, 0]
+        }
+      }
+    }
+  ]
+}

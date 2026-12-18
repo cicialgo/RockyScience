@@ -1,0 +1,103 @@
+{
+  "adaptive_fixed_gap_upper": 801,
+  "adaptive_lower": 434430431,
+  "excluded_panels": 786,
+  "fixed_nine_upper": 434431232,
+  "omitted_lag_gap_lower": {
+    "1": 920025542,
+    "2": 1897808276,
+    "3": 983182667,
+    "4": 616825623,
+    "5": 643763511,
+    "7": 650952345
+  },
+  "panels": {
+    "6": {
+      "common_lower": 482962946,
+      "min_mass_both": 106991936,
+      "rounded_common_lower": 482962929,
+      "sturm_high": [
+        5,
+        5
+      ],
+      "sturm_low": [
+        4,
+        4
+      ],
+      "uniform_upper": 500486164
+    },
+    "8": {
+      "common_lower": 450673344,
+      "min_mass_both": 260151805,
+      "rounded_common_lower": 450673214,
+      "sturm_high": [
+        5,
+        5
+      ],
+      "sturm_low": [
+        5,
+        5
+      ],
+      "uniform_upper": 490288183
+    },
+    "9": {
+      "common_lower": 434430431,
+      "min_mass_both": 4,
+      "rounded_common_lower": 434430431,
+      "sturm_high": [
+        5,
+        5
+      ],
+      "sturm_low": [
+        6,
+        6
+      ],
+      "uniform_upper": 434431232
+    },
+    "10": {
+      "common_lower": 482884469,
+      "min_mass_both": 80132110,
+      "rounded_common_lower": 482884549,
+      "sturm_high": [
+        6,
+        6
+      ],
+      "sturm_low": [
+        6,
+        6
+      ],
+      "uniform_upper": 510161157
+    },
+    "11": {
+      "common_lower": 509717254,
+      "min_mass_both": 500046758,
+      "rounded_common_lower": 509717217,
+      "sturm_high": [
+        7,
+        7
+      ],
+      "sturm_low": [
+        6,
+        6
+      ],
+      "uniform_upper": 542641580
+    },
+    "12": {
+      "common_lower": 526533575,
+      "min_mass_both": 2344960,
+      "rounded_common_lower": 526533563,
+      "sturm_high": [
+        7,
+        7
+      ],
+      "sturm_low": [
+        6,
+        6
+      ],
+      "uniform_upper": 553490355
+    }
+  },
+  "rounded_adaptive_fixed_gap_upper": 801,
+  "rounded_adaptive_lower": 434430431,
+  "units": "1e-10 except Sturm counts and panel counts"
+}

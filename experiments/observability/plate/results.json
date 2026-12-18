@@ -1,0 +1,100 @@
+{
+  "best_in_sample": {
+    "peak_se": "0.001758859",
+    "scans": [
+      0,
+      7,
+      11,
+      12,
+      19,
+      28
+    ]
+  },
+  "closest_above_cap": {
+    "peak_se": "0.004256622",
+    "scans": [
+      0,
+      4,
+      8,
+      11,
+      16,
+      28
+    ]
+  },
+  "closest_below_cap": {
+    "peak_se": "0.0039659",
+    "scans": [
+      0,
+      4,
+      15,
+      19,
+      24,
+      31
+    ]
+  },
+  "exhaustive_screen": {
+    "all_hit_but_one_ray_somewhere": 325360,
+    "all_twice_but_single_mode_direction_somewhere": 0,
+    "missed_cell": 391352,
+    "passes_screen": 189480
+  },
+  "full_rank": 239,
+  "full_rank_nearest_rank_percentiles": {
+    "10": {
+      "peak_se": "0.005248787",
+      "scans": [
+        3,
+        8,
+        12,
+        14,
+        24,
+        31
+      ]
+    },
+    "50": {
+      "peak_se": "0.01557093",
+      "scans": [
+        0,
+        4,
+        6,
+        9,
+        28,
+        31
+      ]
+    },
+    "90": {
+      "peak_se": "0.1485133",
+      "scans": [
+        9,
+        16,
+        17,
+        20,
+        23,
+        27
+      ]
+    }
+  },
+  "rank_histogram": {
+    "15": 1,
+    "16": 4,
+    "17": 2,
+    "18": 17,
+    "20": 2,
+    "21": 44,
+    "22": 79,
+    "23": 127,
+    "24": 132,
+    "25": 28,
+    "26": 165,
+    "27": 308,
+    "28": 246,
+    "29": 109,
+    "30": 249,
+    "31": 296,
+    "32": 239
+  },
+  "sample_size": 2048,
+  "sampled_panels_ranks_and_acceptance_sha256": "ebdd55db23ba95ccbc7b7619a066f00a2095399347a5c8f3ef56988234883b73",
+  "total": 906192,
+  "within_cap": 13
+}

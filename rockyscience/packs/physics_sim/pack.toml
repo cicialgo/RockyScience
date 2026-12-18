@@ -1,0 +1,6 @@
+[pack]
+name = "physics_sim"
+domain = "phys"
+title = "Computational Physics (Optical Grids, Dynamical & Topological Kernels)"
+description = "C99 Airy optics with reverse-mode thickness derivatives, RK4 resonators, Lorenz-96 forecasts, two-band BCS, electrical network voltages, and linked C99/Python Kitaev topological diagnostics."
+entrypoint = "instrument.py:PhysicsInstrumentAdapter"

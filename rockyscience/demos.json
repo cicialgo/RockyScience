@@ -1,0 +1,173 @@
+{
+  "lean": {
+    "task_id": "DEMO-LEAN-01",
+    "domain": "lean",
+    "public_config": {
+      "template": "theorem aux (n : Nat) : n + 0 = n := by\n  <<LEMMA>>\n#print axioms aux\n\ntheorem claim (a b : Nat) : (a + 0) + (b + 0) = b + a := by\n  <<CLAIM>>\n#print axioms claim\n"
+    },
+    "title": "Two-Stage Commutative Nat Proof & Transitive Axiom Audit"
+  },
+  "phys": {
+    "domain": "phys",
+    "public_config": {
+      "task_type": "kitaev_topological",
+      "t": 1.0,
+      "delta": 0.8,
+      "min_bulk_gap": 0.4
+    },
+    "task_id": "DEMO-PHYS-01",
+    "title": "1D Kitaev Superconductor Bulk-Gap vs Topological Winding Gate"
+  },
+  "mlff": {
+    "domain": "mlff",
+    "public_config": {
+      "harmonic_prior": [
+        4.0,
+        -1.2,
+        0.8,
+        0.0
+      ],
+      "max_low_temp_rmse": 0.06
+    },
+    "task_id": "DEMO-MLFF-01",
+    "title": "Anharmonic Force-Field Calibration & Velocity-Verlet NVE Conservation"
+  },
+  "scholar": {
+    "domain": "scholar",
+    "public_config": {
+      "pool_ids": [
+        "NBER-28411",
+        "NBER-30192",
+        "NBER-31044"
+      ],
+      "max_ci_width": 2.0,
+      "samples": [
+        {
+          "x": -0.04,
+          "y": -0.03144
+        },
+        {
+          "x": 0.04,
+          "y": 2.28144
+        },
+        {
+          "x": -0.08,
+          "y": -0.06176
+        },
+        {
+          "x": 0.08,
+          "y": 2.31176
+        },
+        {
+          "x": -0.12,
+          "y": -0.09096
+        },
+        {
+          "x": 0.12,
+          "y": 1.5909600000000002
+        },
+        {
+          "x": -0.16,
+          "y": -0.11904
+        },
+        {
+          "x": 0.16,
+          "y": 1.61904
+        },
+        {
+          "x": -0.2,
+          "y": -0.14600000000000002
+        },
+        {
+          "x": 0.2,
+          "y": 1.6460000000000001
+        },
+        {
+          "x": -0.24,
+          "y": -0.17184
+        },
+        {
+          "x": 0.24,
+          "y": 1.67184
+        },
+        {
+          "x": -0.28,
+          "y": -0.19656000000000004
+        },
+        {
+          "x": 0.28,
+          "y": 1.69656
+        },
+        {
+          "x": -0.32,
+          "y": -0.22016000000000002
+        },
+        {
+          "x": 0.32,
+          "y": 1.72016
+        },
+        {
+          "x": -0.36,
+          "y": -0.24263999999999997
+        },
+        {
+          "x": 0.36,
+          "y": 1.74264
+        },
+        {
+          "x": -0.4,
+          "y": -0.26400000000000007
+        },
+        {
+          "x": 0.4,
+          "y": 1.764
+        },
+        {
+          "x": -0.44,
+          "y": -0.28424000000000005
+        },
+        {
+          "x": 0.44,
+          "y": 1.78424
+        },
+        {
+          "x": -0.48,
+          "y": -0.30336
+        },
+        {
+          "x": 0.48,
+          "y": 1.8033599999999999
+        },
+        {
+          "x": -0.52,
+          "y": -0.32136000000000003
+        },
+        {
+          "x": 0.52,
+          "y": 1.8213599999999999
+        },
+        {
+          "x": -0.56,
+          "y": -0.33824000000000004
+        },
+        {
+          "x": 0.56,
+          "y": 1.8382399999999999
+        },
+        {
+          "x": -0.6,
+          "y": -0.354
+        },
+        {
+          "x": 0.6,
+          "y": 1.854
+        }
+      ],
+      "donut_radius": 0.1,
+      "bandwidth": 0.62,
+      "max_curvature": 0.7
+    },
+    "task_id": "DEMO-SCHOLAR-01",
+    "title": "Closed-Pool Grounding & Bias-Aware Honest Donut-RDD Identification"
+  }
+}

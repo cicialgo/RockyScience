@@ -1,0 +1,36 @@
+{
+  "direct_matrix_checks": {
+    "absolute_tolerance": 1e-11,
+    "passed": true,
+    "resolvent_cases": 1275,
+    "two_bias_recoveries": 51
+  },
+  "gamma": "1/2",
+  "intrinsic_flux_order_in_units_of_pi": [
+    "1/2",
+    "-1/2"
+  ],
+  "local_minus_im_G00_at_frequency_0": {
+    "absolute_error_must_be_strictly_below_for_disjoint_intervals": "64/153",
+    "absolute_separation_under_bias": "128/153",
+    "bias_0": [
+      "18/49",
+      "18/49"
+    ],
+    "bias_pi_over_2": [
+      "2/9",
+      "18/17"
+    ]
+  },
+  "response_power_at_frequency_1_bias_0": {
+    "from_0_to_1": [
+      "16/2129",
+      "1040/2129"
+    ],
+    "from_0_to_3": [
+      "1040/2129",
+      "16/2129"
+    ],
+    "larger_over_smaller": 65
+  }
+}

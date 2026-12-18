@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rockyscience"
+version = "1.0.0"
+description = "RockyScience: A Scientific Workbench for Human–Agent Collaboration and Precise Computation"
+readme = "README.md"
+license = "MIT AND Apache-2.0"
+license-files = [
+    "LICENSE",
+    "proofs/LICENSE",
+    "rockyscience/diffractionlab/LICENSE",
+    "notices/Lean-4.32/LICENSE",
+    "SOURCES.md",
+    "WEB-SOURCES.md",
+]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/cicialgo/RockyScience"
+Repository = "https://github.com/cicialgo/RockyScience"
+"Cloud Demo" = "https://codespaces.new/cicialgo/RockyScience"
+"Web Explorer" = "https://cicialgo.github.io/RockyScience"
+
+[project.scripts]
+rockyscience = "rockyscience.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["rockyscience*"]
+
+[tool.setuptools.package-data]
+"rockyscience" = ["demos.json", "example/*.json"]
+"rockyscience.packs" = ["*/*.toml", "*/*.c", "*/*.json", "*/*.sha256", "*/*.lean", "*/*.sb"]
+"rockyscience.observability" = ["catalogue.json"]

@@ -1,0 +1,6 @@
+[pack]
+name = "math_lean"
+domain = "lean"
+title = "Formal Mathematics (Lean 4 Kernel & Signature Search)"
+description = "Sandboxed Lean 4 template proof verification, transitive axiom auditing, and ranked Init theorem signature retrieval."
+entrypoint = "instrument.py:LeanInstrumentAdapter"

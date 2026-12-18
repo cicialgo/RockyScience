@@ -1,0 +1,6 @@
+[pack]
+name = "social_evidence"
+domain = "scholar"
+title = "Social Science (EarlyStop Retrieval, VoI & Identification Gates)"
+description = "Closed-pool ranking, multi-slot stopping, a shared-error value-of-information example, bias-aware regression, Fay-BRR covariance and finite-mixture bounds."
+entrypoint = "instrument.py:SocialEvidenceAdapter"

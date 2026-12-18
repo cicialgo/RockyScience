@@ -1,0 +1,80 @@
+{
+  "failed_prefixes": 4,
+  "panel_study": {
+    "third_scan": {
+      "1,3": {
+        "distinct_signatures": 31,
+        "minimum_hamming_distance": 0,
+        "safe_completions": 1
+      },
+      "4,1": {
+        "distinct_signatures": 32,
+        "minimum_hamming_distance": 1,
+        "safe_completions": 0
+      }
+    },
+    "greedy_probability": "3/1309",
+    "intensities": 800,
+    "panels": 177100,
+    "valid_panels": 15,
+    "viable_prefixes": [
+      1,
+      14,
+      63,
+      130,
+      137,
+      72,
+      15
+    ]
+  },
+  "survival": {
+    "distance_then_distinct": [
+      "1",
+      "1",
+      "67/102",
+      "10/33",
+      "22071493/179699520",
+      "22071493/179699520"
+    ],
+    "distinct": [
+      "1",
+      "1",
+      "67/102",
+      "285/1496",
+      "122/3927",
+      "3/1309"
+    ],
+    "entropy": [
+      "1",
+      "1",
+      "67/102",
+      "285/1496",
+      "122/3927",
+      "3/1309"
+    ],
+    "fewest_close_pairs": [
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1"
+    ],
+    "minimum_distance": [
+      "14/25",
+      "21/100",
+      "29251/175950",
+      "401431843/7045038000",
+      "117385528081/5579670096000",
+      "117385528081/5579670096000"
+    ],
+    "uniform": [
+      "14/25",
+      "21/100",
+      "13/230",
+      "137/12650",
+      "12/8855",
+      "3/35420"
+    ]
+  }
+}

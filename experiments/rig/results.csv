@@ -1,0 +1,13 @@
+width,design,unique,total,mean_candidates,action_or_first,second_if_fixed
+0.0005,single,149,720,2.183333,3,
+0.0005,bare_pair,0,720,720.000000,0,1
+0.0005,fixed_pair,716,720,1.005556,4,9
+0.0005,adaptive_pair,720,720,1.000000,3,
+0.002,single,9,720,13.986111,4,
+0.002,bare_pair,0,720,720.000000,0,1
+0.002,fixed_pair,396,720,1.763889,4,12
+0.002,adaptive_pair,579,720,1.230556,3,
+0.005,single,2,720,26.827778,3,
+0.005,bare_pair,0,720,720.000000,0,1
+0.005,fixed_pair,116,720,4.833333,3,4
+0.005,adaptive_pair,167,720,3.994444,3,

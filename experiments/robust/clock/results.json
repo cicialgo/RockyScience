@@ -1,0 +1,65 @@
+{
+  "feedback": {
+    "deterministic_risk": 1.993277901163,
+    "deterministic_scaled": 539346994032,
+    "first_actions_with_both_difference_signs": 2,
+    "largest_kept_frontier": {
+      "support_weights": 57,
+      "unit_weights": 34
+    },
+    "minimum_weighted_scaled_loss": 8493207543094313741876,
+    "randomized_exact": "2123301885773578435469/1066398755141367889920",
+    "randomized_risk": 1.991095615535,
+    "retained_states_or_panels": {
+      "support_weights": 407,
+      "unit_weights": 448
+    },
+    "root_frontier_size": {
+      "support_weights": 57,
+      "unit_weights": 34
+    },
+    "support_calls": 8,
+    "support_weights_AB": [
+      8114421298,
+      7650042737
+    ],
+    "tight_first_actions": 2
+  },
+  "fixed_panel": {
+    "deterministic_risk": 2.095530507465,
+    "deterministic_scaled": 567014804832,
+    "largest_kept_frontier": {
+      "support_weights": 42,
+      "unit_weights": 154
+    },
+    "minimum_weighted_scaled_loss": 12567225828840206291584,
+    "randomized_exact": "98181451787814111653/46924502498449293312",
+    "randomized_risk": 2.092328028221,
+    "retained_states_or_panels": {
+      "support_weights": 1,
+      "unit_weights": 5
+    },
+    "root_frontier_size": {
+      "support_weights": 42,
+      "unit_weights": 154
+    },
+    "support_calls": 9,
+    "support_weights_AB": [
+      11641304090,
+      10556460217
+    ],
+    "terminal_ties_on_tight_panel": 1,
+    "tight_panels": 1
+  },
+  "model": {
+    "nearest_half_integer_gap": 0.0038699046,
+    "nonterminal_states": 4521,
+    "panels": 252,
+    "quantized_table_sha256": "90f0ddda64e01983aa21173af0a55d546e899f9d3c697085c5efe496266b714c",
+    "terminal_states": 8064
+  },
+  "pure_feedback_advantage_over_mixed_panel": "37183023476808417235/375396019987594346496",
+  "pure_feedback_reduction_vs_pure_panel_pct": 4.87955704,
+  "root_randomization_reduction_vs_pure_feedback_pct": 0.10948226,
+  "scale": 270582939648
+}

@@ -1,0 +1,43 @@
+{
+  "codewords_sha256": "7ed618f00f1cef001a21cd8854d48ffbff084c2860fefaab596a2daf9435568e",
+  "omitted_feedback_after_scan_1_based": {
+    "1": {
+      "capacity_obstructions": 5413,
+      "first_panels": 120,
+      "rejected_choices": 5870,
+      "replayed_leaves": 364,
+      "sequential_leaves": 364,
+      "winning_first_panels_0_based": [
+        [
+          5,
+          11
+        ]
+      ]
+    },
+    "2": {
+      "capacity_obstructions": 5620,
+      "first_panels": 16,
+      "rejected_choices": 5996,
+      "winning_first_panels_0_based": []
+    },
+    "3": {
+      "capacity_obstructions": 14358,
+      "first_panels": 16,
+      "rejected_choices": 14717,
+      "winning_first_panels_0_based": []
+    },
+    "4": {
+      "capacity_obstructions": 34544,
+      "first_panels": 16,
+      "rejected_choices": 35164,
+      "winning_first_panels_0_based": []
+    },
+    "5": {
+      "capacity_obstructions": 41081,
+      "first_panels": 16,
+      "rejected_choices": 42162,
+      "winning_first_panels_0_based": []
+    }
+  },
+  "scenarios": 364
+}

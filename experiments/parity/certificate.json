@@ -1,0 +1,17 @@
+{
+  "prime": 65521,
+  "primitive_twelfth_root": 11835,
+  "rows": 186,
+  "columns": 106,
+  "nonzero_minor_order": 101,
+  "determinant_residues": [
+    59022,
+    48242,
+    54987,
+    22490,
+    9262,
+    58214,
+    9681,
+    36742
+  ]
+}
