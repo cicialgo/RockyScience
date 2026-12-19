@@ -2,7 +2,6 @@
   "name": "RockyScience Interactive Workbench Demo",
   "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
   "remoteUser": "vscode",
-  "postAttachCommand": ["printf", "If the terminal did not open, run python3 -ISB deploy/demo.py. Enter lab rig, then guide.\n"],
   "customizations": {
     "codespaces": {
       "openFiles": ["deploy/README.md"]

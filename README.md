@@ -74,7 +74,7 @@ python3 benchmarks/reproduce.py
 ```
 
 - **Resonator experiment.** The [integer audit](experiments/rig/README.md) checks all 720 layouts at 15 settings. At bin width 0.002, choosing the second setting after the first reading identifies 579 layouts uniquely. The best fixed pair identifies 396.
-- **Table 2 and unit checks.** The [benchmark suite](benchmarks/README.md) recomputes **RockyBench-80** across 640 sessions (78/80 [97.5%] on `deepseek-flash-1214` and 77/80 [96.3%] on `GPT-6.2-Sol` vs. 59/80 and 70/80 for OpenCode 1.15.12, 59/80 and 74/80 for OpenScience 2.0.154, and 66/80 and 73/80 for same-host Vanilla RockyCode; 12-test $p_{\text{Holm}}=0.0008$ vs. external toolkits and $p_{\text{Holm}}=0.0183$ vs. Vanilla RockyCode on `Flash`), then verifies all 273 offline unit checks (`--tables-only` skips the test suite).
+- **Table 2 and unit checks.** The [benchmark suite](benchmarks/README.md) recomputes **RockyBench-80** across 640 sessions (78/80 [97.5%] on `deepseek-flash-1214` and 77/80 [96.3%] on `GPT-6.2-Sol` vs. 59/80 and 70/80 for OpenCode 1.15.12, 59/80 and 74/80 for OpenScience 2.0.154, and 66/80 and 73/80 for same-host Vanilla RockyCode; 12-test $p_{\text{Holm}}=0.0008$ vs. external toolkits and $p_{\text{Holm}}=0.0183$ vs. Vanilla RockyCode on `Flash`), then runs the 273 offline checks and five Codespaces launcher tests (`--tables-only` skips the test suite).
 
 ## Find the code
 

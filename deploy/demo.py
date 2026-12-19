@@ -25,8 +25,7 @@ def run_codespaces():
     import zipfile
 
     # GitHub may mount the checkout with 0777 directories and 0666 files.
-    # Use committed files only, without chmod or writes to the checkout.
-    os.umask(0o077)
+    # Use committed files only, without changing the checkout.
     with tempfile.TemporaryDirectory(prefix="rockyscience-demo-", dir="/tmp") as tmp:
         clean(Path(tmp).resolve())
         try:
@@ -39,7 +38,10 @@ def run_codespaces():
                     if (path.is_absolute() or ".." in path.parts
                             or stat.S_ISLNK(item.external_attr >> 16)):
                         raise RuntimeError("Unsafe demo archive entry.")
-                archive.extractall(tmp)
+                    # /tmp can have a default ACL that overrides the umask.
+                    # Set the modes on the private copy before any imports.
+                    extracted = Path(archive.extract(item, tmp))
+                    extracted.chmod(0o700 if item.is_dir() else 0o600)
             from rockyscience._tui_sources import check_sources
             check_sources()
         except (OSError, subprocess.CalledProcessError, zipfile.BadZipFile, RuntimeError) as exc:
