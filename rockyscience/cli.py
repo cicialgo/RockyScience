@@ -2,6 +2,7 @@
 from __future__ import annotations
 import argparse
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -204,6 +205,11 @@ def cmd_verify(args: argparse.Namespace) -> int:
 
 
 def cmd_tui(args: argparse.Namespace) -> int:
+    if args.tasks is None and os.environ.get("CODESPACES") == "true":
+        root = Path(__file__).resolve().parents[1]
+        demo = root / "deploy" / "demo.py"
+        if (root / ".git").exists() and demo.is_file():
+            return subprocess.call([sys.executable, "-ISB", str(demo)])
     from .terminal import run
     return run(args)
 

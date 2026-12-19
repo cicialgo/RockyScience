@@ -4,6 +4,9 @@
   "remoteUser": "vscode",
   "postAttachCommand": ["printf", "If the terminal did not open, run python3 -ISB deploy/demo.py. Enter lab rig, then guide.\n"],
   "customizations": {
+    "codespaces": {
+      "openFiles": ["deploy/README.md"]
+    },
     "vscode": {
       "settings": {
         "python.defaultInterpreterPath": "/usr/local/bin/python3"

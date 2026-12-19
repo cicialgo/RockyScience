@@ -10,6 +10,8 @@ A researcher and an agent can propose a measurement, compare predictions, collec
 
 [Six labs](LABS.md) · [Web Explorer](docs/index.html) · [Python examples](examples/README.md) · [Code map](rockyscience/README.md) · [Paper benchmarks](benchmarks/README.md) · [Experiment index](experiments/README.md) · [Sources](SOURCES.md)
 
+**Cloud demo** — Create a [Codespace on main](https://codespaces.new/cicialgo/RockyScience). At `rockyscience[home]>`, enter `lab rig` and then `guide`. If the prompt does not appear, select **Terminal → New Terminal** and run `python3 -ISB deploy/demo.py`. [Startup details](deploy/README.md#github-codespaces)
+
 ## Identify six resonators in two readings
 
 Six resonators can occupy six mounts in **720 orders**. Changing the drive frequency alone leaves them indistinguishable. Which mass should you add to each mount, and how should the first reading guide the second?
